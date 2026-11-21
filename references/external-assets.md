@@ -2,6 +2,8 @@
 
 Use this when the user asks to add custom CSS, custom JavaScript, third-party widgets, pixels, analytics, chat plugins, embeds, fonts, animation libraries, or external assets to a SlimWeb site.
 
+For Google Fonts, use the native `google_font` field and follow [theme-page-workflows](theme-page-workflows.md).
+
 ## Core Rules
 
 - External CSS/JS must have a clear purpose and placement.

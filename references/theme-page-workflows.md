@@ -91,3 +91,39 @@ Never advertise an active discount in page copy until the discount/coupon tool c
 - Prefer existing assets when appropriate; generate/upload new assets only when the task needs them.
 - External CSS/JS should support, not replace, SlimWeb's supported content tools.
 - Preview URLs are part of the workflow, not an afterthought.
+
+### Google Fonts on pages and themes
+
+Use this workflow when a merchant asks to add, replace, or remove a font.
+Ask for the Google Fonts family name and whether the change applies to one
+page or a custom Theme if the request does not identify the scope.
+
+- **Existing page:** Call `slimweb_pages_get_content`, then
+  `slimweb_pages_update` with `google_font: "Noto Sans TC"`, the existing
+  `content.html`, and the existing `enabled_libraries`. Omit
+  `content.javascript` to preserve page behavior. If the page contains a
+  previous font-loading script, remove only the font-loading code and keep
+  unrelated behavior. Use the same `google_font` field for a new page.
+- **Custom Theme:** Read `slimweb_design_context_get` and
+  `slimweb_theme_shell_get_context`. Follow the Theme edit policy and call
+  `slimweb_themes_update_root_elements` with the family and target Theme ID.
+  For a font-only change, omit `fragments` and `css`. Preview the new or
+  updated Theme before activating it. Activate it only on explicit request.
+- **Precedence and removal:** A page override takes precedence over the
+  selected Theme. Omit `google_font` to retain the current value. Pass
+  `google_font: null` to clear it. An existing page then inherits the Theme.
+  Read the page or Theme again to verify the saved value.
+- **Verify the actual font:** Use `slimweb_preview_get_page_url` and open the
+  preview with the merchant session if needed. Check that the Google stylesheet
+  and font files load. If browser inspection is available, disable page
+  JavaScript and inspect the rendered fonts of representative text, including
+  Traditional Chinese for families such as Noto Sans TC. A CSS declaration or
+  successful save alone does not confirm glyph rendering. If browser access is
+  unavailable, report that the setting was saved and rendering is unverified.
+
+Send a family name only, without a Google Fonts URL, weight suffix, HTML
+`<link>`, `@import`, or a new JavaScript loader. SlimWeb emits the stylesheet
+and Google serves the appropriate glyph subsets. Keep fallback fonts available
+for characters outside the selected family's coverage. If the connected tool
+schema lacks `google_font`, refresh the tool catalog and check deployment
+support before attempting the change.
