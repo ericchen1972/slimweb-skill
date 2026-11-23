@@ -7,7 +7,8 @@ Use this when the user asks for theme design, page design, homepage updates, lan
 - Site and target selection: `slimweb_auth_status`, `slimweb_sites_list`, `slimweb_site_select`.
 - Theme shell: `slimweb_themes_list`, `slimweb_themes_create_from_default`, `slimweb_theme_shell_get_context`, `slimweb_themes_update_root_elements`.
 - Style memory: `slimweb_theme_style_profile_get`, `slimweb_theme_style_profile_upsert`, `slimweb_theme_style_profile_append_request`.
-- Homepage/page content: `slimweb_pages_get_home_content`, `slimweb_pages_update_home_content`, `slimweb_pages_upsert`, `slimweb_pages_delete`.
+- Homepage and editable pages: `slimweb_pages_get_content` and `slimweb_pages_update`. Use `page_name: "index"` for the homepage.
+- New custom pages: `slimweb_pages_check_title`, then `slimweb_pages_create`. To remove a custom page, use `slimweb_pages_delete`.
 - Preview: `slimweb_preview_get_page_url`.
 - Supporting content/assets: article, product, category, navigation, upload, and external asset tools as needed.
 
@@ -66,22 +67,18 @@ Add other custom content only to the root slot where the user explicitly request
 2. Inspect related products, categories, articles, navigation, and assets if the design depends on them.
 3. Plan desktop, tablet, and mobile behavior before writing.
 4. Upload or reuse assets.
-5. Update page/home content with the narrowest page tool.
+5. Use `slimweb_pages_update` for an existing page. For a new custom page, check its title with `slimweb_pages_check_title` and use `slimweb_pages_create`.
 6. Get a preview URL.
 7. Summarize changed sections and responsive behavior.
 
-Page content may use inline JavaScript and the supported page-level `enabled_libraries`: `animate_css`, `aos`, `swiper`, `gsap`, `scrolltrigger`, and `scrollsmoother`. Do not add CDN tags manually.
+Put page markup and CSS in `content.html`. Put the complete page script in `content.javascript` without script tags. Use the supported page-level `enabled_libraries`: `animate_css`, `aos`, `swiper`, `gsap`, `scrolltrigger`, and `scrollsmoother`. Pass `[]` when no library is needed. Do not add CDN tags manually.
 
 ## Homepage Promotion Pattern
 
-For homepage campaign sections, combine:
-
-- `slimweb_pages_get_home_content`.
-- Product/category tools for promoted items.
-- Coupon/discount tools if the offer needs a real redeemable mechanism.
-- Upload tools for campaign media.
-- Navigation tools if the campaign needs a menu entry.
-- `slimweb_pages_update_home_content` after planning the section.
+1. Read the homepage with `slimweb_pages_get_content` and `page_name: "index"`.
+2. Resolve promoted products or categories and upload any campaign media. Use coupon or discount tools for a redeemable offer and navigation tools for a requested menu entry.
+3. Save the homepage with `slimweb_pages_update` and `page_name: "index"`. Send the updated `content.html` and the complete `enabled_libraries` array. Omit `content.javascript` to preserve existing behavior, or send the complete script to replace it.
+4. Apply page SEO with `slimweb_content_seo_update` and `workflow_context: "page_update"` unless the user opts out. Verify the result with `slimweb_preview_get_page_url`.
 
 Never advertise an active discount in page copy until the discount/coupon tool confirms it exists.
 

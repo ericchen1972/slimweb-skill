@@ -29,6 +29,8 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | 開站進度與健檢 | launch_progress、readiness、settings：找出產品、付款、物流、內容、郵件等缺項 | 完成設定不代表第三方已驗收；新手才循序開店，不打斷既有任務 |
 | 網站基本資料、Logo、聯絡資訊 | settings、contact_settings：站名、狀態、網站類型、國別、商品載入方式、退貨天數、分類顯示、Logo、社群及地址電話 | 改站名不會改網址；Logo 與素材庫不同；聯絡欄位不自動變成任意 Theme 按鈕 |
 | 商品分類與一般導覽 | categories、nav_items：多層分類、圖示、分類圖、選單與連結 | 兩棵樹獨立；商品放葉節點；有商品的分類不可新增子分類；不自動建立另一棵樹 |
+| 前台庫存數量與基本設定 | SaaS `slimweb_settings_get`／`slimweb_settings_update` 的 `hide_stock_quantity` 與 `external_product_link_target` | 開啟隱藏後商品詳情頁只顯示庫存狀態，規格切換同樣適用。實際庫存與結帳驗證照常運作。 |
+| 正式服務條款 | SaaS `slimweb_terms_settings_get`／`slimweb_terms_settings_update` | 修改後適用前台服務條款頁。傳 `terms_html: null` 恢復預設內容。 |
 | 商品與規格庫存 | products list/get/upsert：售價、特價與期限、成本、庫存、限購、上下架、規格、圖片影片、服務商品 | 先讀完整商品；規格和數量優惠陣列會重建，省略可能清空；保留既有 variants、quantity_discounts、videos。不要藉修改商品來偷偷改促銷條件 |
 | 批次商品匯入 | products_import inspect → mapping → validate → 確認後 commit：CSV、XLSX、SQL 匯入來源 | 必須檢查欄位、規格、分類、圖片及驗證結果；SQL 檔解析不是任意 SQL 執行 |
 | 數量優惠／數量折扣 | products_get 的 quantity_discounts；products_upsert 寫 quantity、discount_percent | 目前寫入需 variant_mode=different_price；按購物車單一品項數量選最高命中門檻，整行按百分比折抵。不同規格／商品不自動合併，沒有每 N 件送 M 件的循環引擎 |
@@ -38,7 +40,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | 加購商品／單品加購 | product_add_ons list/upsert：買 A 可以優惠價加購 B，設定 max_quantity、排序、啟停 | A、B 必須不同且都是非服務商品；加購價可為 0，但必須低於 B 目前單買有效價。商品層級關聯，不是規格專屬、全站任選或自動送贈品；加購仍需選取，不再套自身數量優惠；受主商品父行各自的額度、共用庫存與上限限制 |
 | 滿額贈禮／滿額禮 | threshold_gifts list/upsert：達金額門檻送指定商品，設定門檻、排序與啟停 | 贈品需本站 is_service=true 的服務商品；不擅自轉換現有實體商品。依商品小計扣除數量優惠、會員等級、優惠券及折扣碼後且不含運費的金額，選最高符合門檻的一份，寫入零元訂單品項；不累贈、不按件數、不當成實體贈品庫存管理 |
 | 付款與物流 | payment_logistics get/update：ECPay、NewebPay、PayNow、LINE Pay、轉帳匯款；綠界／藍新／PayNow／HCT 物流 | 以 get 回傳的支援通路與訂單 available_actions 為準；常溫、冷藏、冷凍、取貨或取貨付款各別確認。主線上金流切換需明確要求；activation_deferred 是儲存待啟用 |
-| 運費與滿額免運 | Web Admin 的運費設定：國內／海外費用與各自免運門檻 | 網站已有，盤點的 Merchant MCP 沒有運費寫入欄位；不要發明 shipping 工具或塞進 settings_update。免運門檻基準同為商品小計扣數量優惠後、會員等級折抵前且不含運費；門檻 0 不是自動免運，零運費與正數免運門檻含義不同 |
+| 運費與滿額免運 | Web Admin 的運費設定：國內／海外費用與各自免運門檻 | SaaS 用 `slimweb_shipping_settings_get`／`slimweb_shipping_settings_update`；省略欄位保留原值。免運門檻基準同為商品小計扣數量優惠後、會員等級折抵前且不含運費；門檻 0 不是自動免運，零運費與正數免運門檻含義不同 |
 | 購物車、結帳與會員購買 | 原生 storefront；LINE 提供各自授權的查商品、購物車及訂單流程 | Merchant MCP 管店，不冒充消費者下單。前台重驗價格、規格、庫存、限購及促銷，歷史訂單保留快照；LINE 加車不等於建立或付款訂單 |
 | 訂單查詢與履約 | orders list/get、狀態／收件人更新、建立物流、手動出貨、列印託運單 URL | 僅對 available_actions 提供的供應商／通路執行；出貨標記不是建立寄件單。狀態／收件人／刪單需本次指令完整訂單號；讀取列印可用查詢結果，工具不控制印表機 |
 | 退貨與退款 | returns_pending、逆物流、取消／完成退貨、refunds create/complete | 目前退貨為整單；逆物流與線上退款依 available_actions。手動記錄退款不是實際匯款；未知 unknown 結果先對帳，不重複建單 |
@@ -52,7 +54,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | SMTP 與交易通知 | mail_delivery_settings、mail_templates、mail_layout：郵件伺服器、五種買家事件內容、共用外框 | 五種事件：order_created、order_shipped、store_arrived、return_requested、return_logistics。保留 {content} 等 placeholders；設定不是寄送成功。AI 行銷開關與間隔只是設定，不代表自動行銷寄送已實作 |
 | 會員個別事務信 | member_email_preview → 使用者核准預覽 → member_email_send | 非行銷用途；To/CC/BCC 合計去重最多五個位址；同步寄送、不建立電子報。不可拿來繞過電子報收件限制 |
 | 電子報與活動信 | newsletters create/list/get/update/delete：外部 AI 編 HTML、設定 scheduled_at、管理排程 | 寄送當下所有有效會員，沒有指定名單；建立不等於寄出。SaaS 需完整 SMTP；Standalone 依部署 mailer；檢查排程器，不把 AI 行銷設定當作排程引擎 |
-| AI 客服與服務紀錄 | customer_service settings/logs：客服提示、啟用、問答額度、保存天數與紀錄查閱／刪除 | 客戶端 MCP 內容編修不需本站 AI；客服、LINE AI、後端海報需本站供應商。AI provider/key/models 在 Web Admin → AI 管理 → AI 串接，當前無專用 Merchant MCP 寫入工具；不索取或回顯秘密 |
+| AI 客服與服務紀錄 | customer_service settings/logs：客服提示、啟用、問答額度、保存天數與紀錄查閱／刪除 | 客戶端 MCP 內容編修不需本站 AI；客服、LINE AI、後端海報需本站供應商。SaaS 用 `slimweb_ai_integration_settings_get`／`slimweb_ai_integration_settings_update` 管理供應商、金鑰及模型。客服頭像用 `avatar_media_path` 指定本站已提交的圖片。金鑰只寫，回讀只顯示是否已設定 |
 | LINE Bot 與 LINE AI | line_bot_settings、line_ai_settings、line_bot_qrcode：Bot 憑證狀態、啟用、提示與保留天數、加好友 QR | 一般公開問答不需會員綁定；會員訂單／購物車需驗證綁定。QR 不代表 webhook 或 AI 已可用；對話歷史可在後台查，Merchant MCP 無 LINE 歷史工具 |
 | LINE 圖文選單 | line_rich_menus list/get/create/publish/delete：圖像、點擊區、連結、訊息、分頁切換、剪貼簿 | 建立草稿與發布分開；Bot、AI、token、webhook 與切換目標需就緒。建議但不強制加綁定會員入口；不自動重新綁定、不推論 LIFF／會員別選單 |
 | LINE 分眾推播 | line_friends_stats、line_members_list、line_push prepare/send/status：全部好友或符合會員資料條件的已綁定會員 | 無受眾先問全部或會員；人口資料不能推測。最多五則訊息；必須展示完整受眾、訊息和所有網址，最終人工確認後才 send；accepted 不是送達，未知結果沿同一 operation 查狀態 |
@@ -76,7 +78,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | 輸入 MOM88 打八八折、網紅專屬碼 | 折扣碼＋platform | 八八折是折抵 12%，ratio=0.12；88% off 是折抵 88%，不同意思 |
 | 累積滿五千升 VIP、老客以後九折 | 會員等級＋會員消費紀錄 | 累積門檻與當筆門檻、ratio=0.10、升級時點與疊加 |
 | 首購專享、每人限一次、點數折抵、定期訂購 | 先查券／折扣碼／會員及 schema | 不因可做券就宣稱有首購條件、限用次數、點數或週期扣款 |
-| 滿額免運、離島海外運費、免運活動 | 原生運費設定 | 國內／海外規則；當前 MCP 未開放運費寫入，導引後台 |
+| 滿額免運、離島海外運費、免運活動 | 原生運費設定 | 國內／海外規則；SaaS 用 `slimweb_shipping_settings_update` |
 | 冷凍超取、黑貓宅配、超商付款、收現金或匯款 | payment_logistics | 供應商、溫層、通路、合約、測試／正式、收款與配送是不同能力 |
 | 列印未出貨訂單、寄件、貨到了嗎 | orders list/get、waybill、create_logistics | 託運 URL 不等於已寄出；狀態查詢能力依 carrier；未知結果不另建 |
 | 退一件、退款、退貨標籤 | returns／refunds＋available_actions | 整單退貨限制、人工退款紀錄與線上退款；不默認可部分退貨 |
@@ -92,7 +94,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | LINE 推給全部粉絲、台北生日會員 | LINE 推播與會員篩選 | all broadcast 或 bound-member multicast；先預覽確認，人口資料缺失不猜 |
 | LINE 再買一次 | LINE reorder | 身分和授權、加入購物車與結帳付款分開；不拿 Merchant MCP 代客操作 |
 | 賺多少、缺貨有哪些、下載會員訂單 | KPI／profit statistics／exports | 計算期間與成本、分頁與截斷；不要把報表稱為會計帳或已建立檔案 |
-| 沒有設 AI Key 還能改站嗎 | 外部 AI Client＋Merchant MCP | 一般內容工具可用；後端海報、客服與 LINE AI 才需要本站 AI；Key 設定引導後台 |
+| 沒有設 AI Key 還能改站嗎 | 外部 AI Client＋Merchant MCP | 一般內容工具可用；後端海報、客服與 LINE AI 才需要本站 AI；SaaS 可用 AI 串接工具設定 |
 
 ## 判定不支援前的查核規則
 
@@ -226,6 +228,12 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_theme_style_profile_append_request` — Append one user request/change note to a theme style profile history without replacing the existing profile..
 - `slimweb_site_readiness_get` — Read a site readiness report listing incomplete or missing setup areas so AI can proactively tell the user what still needs to be configured..
 - `slimweb_site_launch_progress_get` — Read launch progress from blank ecommerce site to go-live, grouped into required setup, recommended improvements, growth tasks, and the next user-friendly action..
+- `slimweb_shipping_settings_get` — Read the domestic and overseas fees and free-shipping thresholds.
+- `slimweb_shipping_settings_update` — Update supplied domestic and overseas shipping fields.
+- `slimweb_terms_settings_get` — Read the effective terms of service HTML.
+- `slimweb_terms_settings_update` — Save terms of service HTML or restore the storefront default.
+- `slimweb_ai_integration_settings_get` — Read the configured provider, model names and key presence.
+- `slimweb_ai_integration_settings_update` — Configure or disconnect the website AI provider.
 - `slimweb_seo_settings_get` — Read site-level SEO, AEO, and GEO settings that are also visible in the SlimWeb admin SEO settings page..
 - `slimweb_seo_settings_update` — Update site-level SEO, AEO, GEO, Google Analytics traffic tracking, and social preview settings.
 - `slimweb_facebook_settings_get` — Read the Facebook integration fields shown in the SlimWeb admin settings, including member-login App ID, Page ID, and Facebook comments toggles..
@@ -234,7 +242,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_notion_settings_update` — Update the Notion API token field shown in the SlimWeb admin settings..
 - `slimweb_contact_settings_get` — Read every storefront contact field editable in SlimWeb Web admin..
 - `slimweb_contact_settings_update` — Patch storefront contact settings.
-- `slimweb_mail_delivery_settings_get` — Read SlimWeb mail delivery settings, including SMTP server fields, mail server availability, AI marketing email settings, and order/reminder notification options shown in the admin mail settings page.
+- `slimweb_mail_delivery_settings_get` — Read SlimWeb mail delivery settings, including SMTP server fields, mail server availability, and AI marketing email settings shown in the admin mail settings page.
 - `slimweb_mail_delivery_settings_update` — Update SlimWeb mail delivery settings shown in the admin mail settings page.
 - `slimweb_mail_templates_get` — Read SlimWeb event-specific email subjects and contents.
 - `slimweb_mail_templates_update` — Update event-specific email subjects, HTML contents, or enabled state.
@@ -315,3 +323,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_preview_get_page_url` — Return a preview URL for a page with explicit site, theme, and page parameters so the AI can inspect the page visually before editing or after page creation..
 
 - `slimweb_guides_get` — Read the deployed guide index or a named workflow topic with a content version and hash. Generic read-only documentation, no site selection or site permission grant.
+
+## 單機版自由報表（需啟用）
+
+`slimweb_reports_schema_get`、`slimweb_reports_query`：管理員可在匿名、網站隔離的業務資料集執行 SQLite 唯讀 SQL，組合年度營業額、商品排名、回購率等分析。先讀 [Reporting](reporting.md) 與工具 schema；僅單機版 capability `standalone_reports_v1` 開放，SaaS 不提供。回傳截斷與每次快照時間必須揭露，不能當成已製作 Excel 或完整會計帳。

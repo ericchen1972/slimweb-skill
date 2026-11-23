@@ -22,6 +22,12 @@ For payment or logistics setup, load [Commerce Settings](references/commerce-set
 
 For LINE Bot setup or troubleshooting, load [LINE Bot setup](references/line-bot-setup.md). First establish whether the merchant has a LINE Official Account, then guide them from their first unfinished step through webhook verification.
 
+## Merchant approval for published code and notification destinations
+
+New or replaced page JavaScript, external JavaScript libraries, theme activation, deletion of an active custom theme, and edits to active theme root fragments require the merchant administrator's browser approval. Continue ordinary HTML-only page edits and inactive theme drafts through their existing workflows.
+
+The first webhook subscription to a new destination for order and return notifications requires the same approval. The administrator must also approve a destination again after it expires or is revoked. An active subscription can renew at the same URL. When the server returns `confirmation_required`, show the administrator the `confirmation_url`, wait for approval, and retry with the same original arguments.
+
 ## Match Merchant Intent Before Answering
 
 For feature questions, business goals, promotion requests, or any possible “SlimWeb cannot do this” answer, first consult the relevant rows of [Capability Map and Merchant Language](references/capability-map.md). It covers the complete tool inventory, native features, combinations, Web-only settings, prerequisites and limits; load only the relevant sections.
@@ -110,6 +116,12 @@ Ask only for information needed by the current step. A good first conversation i
 - "What should the homepage communicate first: brand story, featured products, or a campaign?"
 
 Avoid asking detailed SEO, AEO, or GEO configuration questions unless the user specifically asks. Usually, generate sensible defaults from the store name, products, homepage, pages, and articles.
+
+## SaaS Site Settings
+
+For storefront stock display, read `slimweb_settings_get` and set `hide_stock_quantity` through `slimweb_settings_update`. Availability stays visible and checkout still validates inventory. Use `external_product_link_target` to select the product page or AI customer service as the external share destination.
+
+Use the shipping, terms, and AI integration settings tool pairs for their corresponding Web Admin pages. For a customer-service avatar, commit a site image upload and pass its path as `avatar_media_path` to `slimweb_customer_service_settings_update`. Consult the capability map and the current tool schema for deployment availability. Read back saved settings without displaying credentials.
 
 ## AI Assistance Capabilities
 
