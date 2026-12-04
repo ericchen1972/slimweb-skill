@@ -124,3 +124,13 @@ and Google serves the appropriate glyph subsets. Keep fallback fonts available
 for characters outside the selected family's coverage. If the connected tool
 schema lacks `google_font`, refresh the tool catalog and check deployment
 support before attempting the change.
+
+## Storefront email forms
+
+Use this workflow for contact, inquiry, quotation, and registration forms on SaaS and Standalone 0.0.5 or later when the selected site exposes `slimweb_email_form_prepare`. If the tool is missing, refresh the tool list, check the site's version and report availability before editing the page.
+
+1. Read `slimweb_contact_settings_get` and `slimweb_mail_delivery_settings_get` for the selected site. Verify a valid site contact email and configured site SMTP. If either is missing, identify the setting the merchant needs to complete before continuing.
+2. Ask which one to three distinct email addresses should receive submissions, unless the merchant already supplied them. The site contact email is a delivery prerequisite. Use only the merchant's explicitly chosen recipients in the tool's `recipients` array.
+3. Call `slimweb_email_form_prepare` and copy its returned `html_attributes` exactly onto the page's `<form>`. Keep recipient addresses out of public markup. Use labeled controls with ASCII snake_case names, distinct except for grouped choices, and a submit button. File attachments are unsupported.
+4. For a new page, check the title and use `slimweb_pages_create`. For an existing page, read its content and use `slimweb_pages_update` (homepage uses `index`). Preserve surrounding content. The storefront runtime handles submission and displays a centered success dialog in Traditional Chinese for browser languages starting with `zh`, or English otherwise. No custom JavaScript is needed.
+5. Preview the saved page. Report a successful mail delivery only if verified. When recipients change, prepare a fresh contract and replace the form attributes.

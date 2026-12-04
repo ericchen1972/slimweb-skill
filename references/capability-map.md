@@ -52,6 +52,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | 素材上傳、圖片與海報 | uploads create → PUT → commit、attachment import、assets、product_image_reference、posters | 客戶端生圖與後端海報不同；後端海報需本站 AI。先有真實素材；不可發明 URL／附件路徑；海報不能自創價格、折扣或期限 |
 | 素材空間清理 | media_library_stats／delete_unused、external_assets list/delete | 未使用需刪除前即時重查；不強刪被引用素材；external assets 清理不代表任意 CDN 腳本可注入 |
 | SMTP 與交易通知 | mail_delivery_settings、mail_templates、mail_layout：郵件伺服器、五種買家事件內容、共用外框 | 五種事件：order_created、order_shipped、store_arrived、return_requested、return_logistics。保留 {content} 等 placeholders；設定不是寄送成功。AI 行銷開關與間隔只是設定，不代表自動行銷寄送已實作 |
+| 聯絡、詢價、報名表單寄信 | SaaS 及有提供工具的單機版 0.0.5 以上支援。先用 `slimweb_contact_settings_get` 和 `slimweb_mail_delivery_settings_get` 確認網站聯絡信箱與 SMTP，再用 `slimweb_email_form_prepare` 準備表單 | 向商家取得 1–3 個相異收件信箱。將回傳的 `html_attributes` 套在表單，以一般頁面建立或更新流程儲存。公開 HTML 不含收件地址。前台內建提交與置中成功視窗，依瀏覽器語言顯示繁中或英文，無須自訂 JavaScript。 |
 | 會員個別事務信 | member_email_preview → 使用者核准預覽 → member_email_send | 非行銷用途；To/CC/BCC 合計去重最多五個位址；同步寄送、不建立電子報。不可拿來繞過電子報收件限制 |
 | 電子報與活動信 | newsletters create/list/get/update/delete：外部 AI 編 HTML、設定 scheduled_at、管理排程 | 寄送當下所有有效會員，沒有指定名單；建立不等於寄出。SaaS 需完整 SMTP；Standalone 依部署 mailer；檢查排程器，不把 AI 行銷設定當作排程引擎 |
 | AI 客服與服務紀錄 | customer_service settings/logs：客服提示、啟用、問答額度、保存天數與紀錄查閱／刪除 | 客戶端 MCP 內容編修不需本站 AI；客服、LINE AI、後端海報需本站供應商。SaaS 用 `slimweb_ai_integration_settings_get`／`slimweb_ai_integration_settings_update` 管理供應商、金鑰及模型。客服頭像用 `avatar_media_path` 指定本站已提交的圖片。金鑰只寫，回讀只顯示是否已設定 |
@@ -314,6 +315,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_exports_create` — Create an immediate structured export for members, orders, or returns.
 - `slimweb_audit_list` — List recent MCP tool execution records when the audit table exists, otherwise return an empty audit list with availability metadata..
 - `slimweb_assets_upload` — Register a committed reusable asset such as an image for page, theme, product, or site use.
+- `slimweb_email_form_prepare` — Prepare delivery attributes for a storefront form with one to three explicit recipients on SaaS and Standalone 0.0.5+ sites that expose the tool.
 - `slimweb_pages_list` — List all fixed and custom site pages.
 - `slimweb_pages_check_title` — Check whether a page title already exists for the selected site.
 - `slimweb_pages_get_content` — Read an editable page by page_name and return content.html, the complete content.javascript source, enabled_libraries, javascript_asset, and javascript_conflicts.
