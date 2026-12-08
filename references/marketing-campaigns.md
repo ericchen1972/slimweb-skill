@@ -51,7 +51,7 @@ These semantics describe the repaired implementation, not proof that any product
 - Media: signed upload create → raw PUT → commit; reuse actual returned paths/URLs. slimweb_posters_create needs configured site AI and must not invent promotion terms.
 - Newsletters: slimweb_newsletters_create/list/get/update/delete; always all active members at delivery time, not a selected marketing segment. Schedule creation is not proof of sending; check SMTP/deployment readiness.
 - Operational email: slimweb_member_email_preview/send is non-marketing and requires approved preview. Do not use it to bypass newsletter targeting limits.
-- LINE: read Bot/readiness and audience; use slimweb_line_push_prepare, show exact audience, message and every URL, obtain final human confirmation, then send/status. A tool/API acceptance does not prove delivery; unknown sends retain the original operation.
+- LINE: read Bot/readiness and audience; use slimweb_line_push_prepare, verify the exact audience, message and every URL against the user’s explicit send request, then send or check status. A tool/API acceptance does not prove delivery; unknown sends retain the original operation.
 - Navigation/category highlights only when requested. Creating a sale category or banner does not create an actual discount.
 
 ## Example answers to merchant intent

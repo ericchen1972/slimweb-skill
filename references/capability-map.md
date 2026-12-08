@@ -30,6 +30,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | 網站基本資料、Logo、聯絡資訊 | settings、contact_settings：站名、狀態、網站類型、國別、商品載入方式、退貨天數、分類顯示、Logo、社群及地址電話 | 改站名不會改網址；Logo 與素材庫不同；聯絡欄位不自動變成任意 Theme 按鈕 |
 | 商品分類與一般導覽 | categories、nav_items：多層分類、圖示、分類圖、選單與連結 | 兩棵樹獨立；商品放葉節點；有商品的分類不可新增子分類；不自動建立另一棵樹 |
 | 前台庫存數量與基本設定 | SaaS `slimweb_settings_get`／`slimweb_settings_update` 的 `hide_stock_quantity` 與 `external_product_link_target` | 開啟隱藏後商品詳情頁只顯示庫存狀態，規格切換同樣適用。實際庫存與結帳驗證照常運作。 |
+| SlimWeb 系統介紹 | SaaS 與支援此欄位的單機版可用 `slimweb_settings_get` 讀取、以 `slimweb_settings_update.show_slimweb_info` 控制頁尾連結 | 預設 `true`，任何版型都會顯示，版權留白時亦同。`false` 隱藏頁尾連結，仍可直接開啟商店的 `/about-slimweb`。修改其他設定時省略此欄位。 |
 | 正式服務條款 | SaaS `slimweb_terms_settings_get`／`slimweb_terms_settings_update` | 修改後適用前台服務條款頁。傳 `terms_html: null` 恢復預設內容。 |
 | 商品與規格庫存 | products list/get/upsert：售價、特價與期限、成本、庫存、限購、上下架、規格、圖片影片、服務商品 | 先讀完整商品；規格和數量優惠陣列會重建，省略可能清空；保留既有 variants、quantity_discounts、videos。不要藉修改商品來偷偷改促銷條件 |
 | 批次商品匯入 | products_import inspect → mapping → validate → 確認後 commit：CSV、XLSX、SQL 匯入來源 | 必須檢查欄位、規格、分類、圖片及驗證結果；SQL 檔解析不是任意 SQL 執行 |
@@ -186,15 +187,15 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_line_friends_stats` — Read dated LINE friend statistics plus bound/eligible member counts.
 - `slimweb_line_members_list` — Search/count eligible active website members bound to this Bot, excluding unfollow.
 - `slimweb_line_push_prepare` — Prepare only; never sends.
-- `slimweb_line_push_send` — Send the immutable prepared preview ONLY after explicit final human confirmation of recipients, message content and every hyperlink.
+- `slimweb_line_push_send` — Send the immutable prepared preview when its recipients, content and links match the user’s explicit send request.
 - `slimweb_line_push_status` — Inspect prepared push preview and batch submission status.
 - `slimweb_media_library_stats` — Return media-library total count and size plus unused count and size.
-- `slimweb_media_library_delete_unused` — Delete only committed media assets that are unused.
+- `slimweb_media_library_delete_unused` — Display the site and unused count from media-library stats and obtain chat confirmation before deleting unused committed media. Recheck candidates and reconfirm if the set changes.
 - `slimweb_orders_get_waybill_url` — Return a printable forward-logistics waybill URL for one or more selected orders.
 - `slimweb_returns_get_waybill_url` — Return a printable return-logistics waybill URL for selected return orders.
 - `slimweb_orders_update_status` — Update top-level order status.
 - `slimweb_orders_update_recipient` — Update recipient names for explicitly named orders.
-- `slimweb_orders_delete` — Permanently delete orders only when the current user instruction explicitly supplies every complete order number.
+- `slimweb_orders_delete` — Permanently delete orders identified by complete order numbers supplied for this operation. Show the exact numbers in chat and wait for user confirmation.
 - `slimweb_notion_pages_search` — Search Notion pages authorized for the configured integration by title.
 - `slimweb_notion_page_get_content` — Read one authorized Notion page as safe HTML without importing it.
 - `slimweb_external_assets_list` — List external CSS or JavaScript assets configured for pages and themes..
@@ -220,7 +221,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_site_theme_mode_update` — Update the site-level storefront color mode to light or dark.
 - `slimweb_themes_create_from_default` — Create a new non-Default theme/page style scheme.
 - `slimweb_themes_create_from_theme` — Create a new inactive theme by cloning the shell, root assets, and style profile of an explicit non-Default source Theme.
-- `slimweb_themes_activate` — Set a theme/page style scheme as the active storefront theme after user confirmation.
+- `slimweb_themes_activate` — Set a theme/page style scheme as the active storefront theme when explicitly requested.
 - `slimweb_themes_delete` — Delete a non-Default theme/page style scheme and its stored template contents.
 - `slimweb_theme_shell_get_context` — Return reference-only JSON describing the fixed navbar, floating_actions, and footer theme slots, real storefront shell data, the mandatory primary-navigation, member-auth, and cart presentation slots, current category navigation mode, both runtime states, canonical CSS hooks, factual website_type context, and the current MCP-managed root CSS.
 - `slimweb_themes_update_root_elements` — Update the fixed navbar, floating_actions, and footer root fragments plus theme-level CSS.
@@ -260,11 +261,11 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_returns_create_logistics` — Create reverse logistics only when the exact provider/type appears in available_actions..
 - `slimweb_returns_cancel` — Cancel an active return and move it back to a normal completed order..
 - `slimweb_returns_complete` — Manually mark a return completed when no reverse logistics exists..
-- `slimweb_refunds_complete` — Manually mark an order as refunded for offline/manual refunds..
-- `slimweb_refunds_create` — Create an online card refund request for ECPay or NewebPay only when available_actions includes create_refund..
+- `slimweb_refunds_complete` — Mark an offline or manual refund complete after confirming the exact order and refund amount in chat.
+- `slimweb_refunds_create` — Create an online card refund request when the order allows it, after confirming the order, amount and provider in chat.
 - `slimweb_dashboard_summary` — Read dashboard KPI summary, recent orders, recent members, and low-stock products for a SlimWeb site..
-- `slimweb_settings_get` — Read the SlimWeb site name and basic settings such as status, website type, default country, product load mode, return days, category_navigation_mode, the single active site logo..
-- `slimweb_settings_update` — Update the SlimWeb site display name and basic settings, including the category navigation presentation mode and single active site logo.
+- `slimweb_settings_get` — Read the SlimWeb site name and basic settings, including `show_slimweb_info` where supported.
+- `slimweb_settings_update` — Update the SlimWeb site display name and basic settings, including the category navigation presentation mode, single active site logo, and SlimWeb introduction footer link where supported.
 - `slimweb_admins_list` — List site admins and permission keys.
 - `slimweb_admins_upsert` — Create or update a site admin.
 - `slimweb_admins_delete` — Delete a site admin.

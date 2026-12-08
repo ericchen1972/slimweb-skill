@@ -24,11 +24,13 @@ For payment or logistics setup, load [Commerce Settings](references/commerce-set
 
 For LINE Bot setup or troubleshooting, load [LINE Bot setup](references/line-bot-setup.md). First establish whether the merchant has a LINE Official Account, then guide them from their first unfinished step through webhook verification.
 
-## Merchant approval for published code and notification destinations
+## MCP authorization and confirmation
 
-New or replaced page JavaScript, external JavaScript libraries, theme activation, deletion of an active custom theme, and edits to active theme root fragments require the merchant administrator's browser approval. Continue ordinary HTML-only page edits and inactive theme drafts through their existing workflows.
+With the deployment's browser confirmation switch off, an authorized MCP action does not require a browser approval. For a clear, authorized request, execute once its business prerequisites are met. A webhook destination must still pass the receiver verification challenge when required.
 
-The first webhook subscription to a new destination for order and return notifications requires the same approval. The administrator must also approve a destination again after it expires or is revoked. An active subscription can renew at the same URL. When the server returns `confirmation_required`, show the administrator the `confirmation_url`, wait for approval, and retry with the same original arguments.
+Before deleting orders, creating or completing a refund, or deleting unused media, present the exact operation and target in chat and wait for the user's explicit confirmation. Use complete order numbers and include the amount and method for refunds. For unused media, call `slimweb_media_library_stats` with `include_unused_assets=true` and show the site and unused count. Check the candidate list again before deletion and reconfirm if it changes.
+
+If a deployment returns `confirmation_required`, it has requested browser approval for that operation. Show the administrator the supplied `confirmation_url` and retry the original request only after they approve it.
 
 ## Match Merchant Intent Before Answering
 
@@ -119,9 +121,11 @@ Ask only for information needed by the current step. A good first conversation i
 
 Avoid asking detailed SEO, AEO, or GEO configuration questions unless the user specifically asks. Usually, generate sensible defaults from the store name, products, homepage, pages, and articles.
 
-## SaaS Site Settings
+## Site Settings
 
 For storefront stock display, read `slimweb_settings_get` and set `hide_stock_quantity` through `slimweb_settings_update`. Availability stays visible and checkout still validates inventory. Use `external_product_link_target` to select the product page or AI customer service as the external share destination.
+
+For the built-in SlimWeb introduction, read `slimweb_settings_get` and use `slimweb_settings_update.show_slimweb_info` when the selected SaaS or Standalone deployment advertises the field. The default is `true`, which displays the link in the storefront footer on any theme, even when the copyright is empty. Set `false` to hide the footer link. The site's `/about-slimweb` page remains accessible under its storefront URL. Omit the field when changing other settings.
 
 Use the shipping, terms, and AI integration settings tool pairs for their corresponding Web Admin pages. For a customer-service avatar, commit a site image upload and pass its path as `avatar_media_path` to `slimweb_customer_service_settings_update`. Consult the capability map and the current tool schema for deployment availability. Read back saved settings without displaying credentials.
 
