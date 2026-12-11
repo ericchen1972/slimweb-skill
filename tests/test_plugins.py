@@ -18,6 +18,14 @@ class PluginTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.out = Path(self.temp.name) / 'plugin'
 
+    def test_search_setup(self):
+        skill = (ROOT / 'SKILL.md').read_text()
+        for term in ['reporting', 'platform-managed', 'admin_url', 'resubmit=true', 'pending', 'indexing']:
+            self.assertIn(term, skill)
+        guide = (ROOT / 'references/reporting.md').read_text()
+        for term in ['slimweb_sitemap_get', 'slimweb_search_console_status', 'submit=true', 'resubmit=true', 'refresh=true']:
+            self.assertIn(term, guide)
+
     def test_targets_manifests_and_thin_skill(self):
         for target, url in self.module.TARGETS.items():
             out = self.out / target
@@ -40,7 +48,7 @@ class PluginTests(unittest.TestCase):
         for server in config['mcpServers'].values():
             self.assertEqual(set(server) - {'type', 'url', 'headers'}, set())
             self.assertEqual(server['type'], 'streamable-http')
-        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.2')
+        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.3')
 
     def test_brand_icons_are_packaged_and_resolve(self):
         self.module.generate(self.out, 'slimweb-test', self.module.TARGETS['saas'])
