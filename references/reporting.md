@@ -47,3 +47,11 @@ Shared SaaS paths are platform-managed. Never ask for Google secrets. Let the me
 - 「幫我通知這筆商品」先核對完整網址存在於本站 Sitemap。站主明確指定後，首位管理員可使用 slimweb_indexnow_submit，參數範例 {"site_code":"選定的站台代碼","urls":["https://shop.example.com/product/785"],"confirm":true}。請換成已核實的公開網址，每次最多 100 筆。
 - 「重送失敗項目」先列出失敗數並確認範圍，經明確同意才用 slimweb_indexnow_resubmit，參數為 site_code 和 confirm=true。429 或暫時性錯誤等待系統退避，不反覆重送。
 - 200 表示已接收，202 表示等待驗證。這些結果不能證明搜尋引擎已抓取、收錄或 AI 會推薦。無需 Google 授權或 Merchant Center。
+
+## Google Merchant Center 商品 XML
+
+- `slimweb_merchant_status` — 查看正式 HTTPS 獨立網域、幣別、啟用狀態與商品 XML 網址。僅代表本站狀態，不能判斷 Google 是否已驗證、擷取或核准。
+- `slimweb_merchant_audit` — 以 query 搜尋商品名稱或 SKU，透過 offset 和 limit 分頁，直到 next_offset 為 null。issues 會排除整項商品，warnings 提醒確認資料。count 是可匯出的品項數量。先確認商品能在本站直接購買及有正確的配送與退換貨說明。
+- `slimweb_merchant_product_get` — 讀取單一 product_id 的 data、variants、issues、warnings 和 offers 預覽。規格的 key 限本商品使用。需要商品管理及 SEO 權限。
+- `slimweb_merchant_product_update` — 先讀取，再以 product_id 和 data 局部更新。只傳要改的欄位。品牌、GTIN 及 MPN 須經商家核實，無法確定就留白。只有商家確認未分配識別碼時才設 identifier_exists=false。規格以 variants 陣列傳入 key 及變更欄位，使用相同屬性區別每個規格。例如 {"product_id":8,"data":{"variants":[{"key":"取自讀取結果","color":"黑色","size":"L"}]}}。改名後重讀規格並確認對應。data.enabled=false 可排除商品。
+- `slimweb_merchant_settings_update` — 只有首位管理員明確要求才以 enabled 和 confirm=true 開關整站公開 XML。先檢查網域和預覽。單機版需 merchant_feed_v1。商家自行在 Merchant Center 驗證並聲明網域、透過檔案新增主要資料來源、貼上 XML 網址、選擇銷售國家與符合商品文字的語言、安排每日擷取。停用後需到 Google 一併移除來源。商家更換網域後重新啟用。此流程不會啟用廣告或呼叫 Merchant API。
