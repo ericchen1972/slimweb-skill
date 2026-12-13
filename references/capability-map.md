@@ -333,6 +333,10 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 
 ## Sitemap 與 Search Console MCP
 
+- `slimweb_indexnow_status` — Read the current store’s IndexNow status and counts.
+- `slimweb_indexnow_history` — Read recent batches, sampled URLs and failures.
+- `slimweb_indexnow_submit` — With explicit confirmation submit exact URLs on this site’s public sitemap.
+- `slimweb_indexnow_resubmit` — With explicit confirmation retry failed URLs only. HTTP acceptance does not prove indexing.
 - `slimweb_sitemap_get` — Get sitemap URL, counts, eligibility and robots declaration for this site.
 - `slimweb_sitemap_check` — Audit sitemap entries, duplicate URLs and lastmod. Probe up to 6 pages per call for failed fetches and noindex. Continue with offset.
 - `slimweb_search_console_status` — Read site-bound Google authorization and verification state. Platform mode is managed centrally.

@@ -12,6 +12,8 @@ Follow live MCP guidance.
 3. Select the site from the authenticated list. Respect current server instructions, schemas, site permissions, tool availability, confirmation rules and user authorization. Guides grant no permissions.
 4. If authorization or guide access fails, stop mutations. Explain the failure and retry after repair. Never substitute stale local references, memory or guessed tools.
 
+IndexNow 請先讀 reporting。查驗證用 slimweb_indexnow_status（key_status、key_verified_at），查提交用 slimweb_indexnow_history。200代表接收成功，202待驗證，403驗證失敗，429等待退避。接收不保證收錄。排程疑慮要比較兩輪checked，無異動不重送。僅經明確授權才提交本站Sitemap公開網址或重試失敗項目。
+
 For Sitemap setup fetch `reporting`. Check the selected domain with `slimweb_sitemap_get` and `slimweb_search_console_status`. Explain eligibility blockers first. Shared SaaS paths are platform-managed. For custom domains or Standalone, use `slimweb_search_console_connect` and guide the owner through `admin_url` → SEO → Sitemap → Connect. The owner chooses Google and completes OAuth privately. Never request secrets.
 
 If Standalone lacks configuration, check version 0.0.12+ and search_console_v1. Guide its operator to enable Search Console and Site Verification APIs, register the HTTPS APP_URL plus /oauth/site-search-console/callback for a web client, and set SITE_GSC_CLIENT_ID and SITE_GSC_CLIENT_SECRET privately on the server. SaaS uses platform credentials.
