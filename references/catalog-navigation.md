@@ -55,3 +55,7 @@ Do not commit a noisy import when validation reports ambiguous category mapping,
 - "Launch this product": product upsert + image upload + category assignment + nav entry if requested + preview URL.
 - "Add a sale category": category upsert + product assignment/update + homepage/page promotion if requested.
 - "Make navigation clearer": nav list + category/page inspection + nav upsert + mobile menu behavior note.
+
+### 商品編輯 → Google Merchant
+
+商品資料用 slimweb_products_get 查 product.google_merchant。eligible 只代表本機匯出條件，issues 阻擋，warnings 交由商家確認。先讀現值及 defaults，勿捏造品牌、GTIN、MPN。使用 slimweb_products_upsert 的 google_merchant 局部寫入，既有商品只要 product_id 和需要調整的欄位。支援 gender、age_group、品牌、Google 分類與規格屬性。規格使用現有 key 或與商品完全相符的 name，請勿同時傳兩者。更新後重讀確認。舊單機站未宣告 merchant_feed_v1 時先升級。SEO 設定 → Merchant 只管理全站 XML、預設值及健檢，點擊問題商品會跳至商品編輯。首位管理員明確授權後可用 slimweb_merchant_settings_update 傳 defaults.brand、defaults.google_product_category 及 confirm=true，不傳 enabled 即不更動公開狀態。設定預設值會影響沒有個別值的商品。不要自行公開或送審。

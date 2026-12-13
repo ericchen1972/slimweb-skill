@@ -358,3 +358,7 @@ Shared SaaS paths are platform-managed. Never ask for Google secrets. Let the me
 - `slimweb_merchant_product_get` — 讀取單一 product_id 的 data、variants、issues、warnings 和 offers 預覽。規格的 key 限本商品使用。需要商品管理及 SEO 權限。
 - `slimweb_merchant_product_update` — 先讀取，再以 product_id 和 data 局部更新。只傳要改的欄位。品牌、GTIN 及 MPN 須經商家核實，無法確定就留白。只有商家確認未分配識別碼時才設 identifier_exists=false。規格以 variants 陣列傳入 key 及變更欄位，使用相同屬性區別每個規格。例如 {"product_id":8,"data":{"variants":[{"key":"取自讀取結果","color":"黑色","size":"L"}]}}。改名後重讀規格並確認對應。data.enabled=false 可排除商品。
 - `slimweb_merchant_settings_update` — 只有首位管理員明確要求才以 enabled 和 confirm=true 開關整站公開 XML。先檢查網域和預覽。單機版需 merchant_feed_v1。商家自行在 Merchant Center 驗證並聲明網域、透過檔案新增主要資料來源、貼上 XML 網址、選擇銷售國家與符合商品文字的語言、安排每日擷取。停用後需到 Google 一併移除來源。商家更換網域後重新啟用。此流程不會啟用廣告或呼叫 Merchant API。
+
+### 商品編輯 → Google Merchant
+
+商品資料用 slimweb_products_get 查 product.google_merchant。eligible 只代表本機匯出條件，issues 阻擋，warnings 交由商家確認。先讀現值及 defaults，勿捏造品牌、GTIN、MPN。使用 slimweb_products_upsert 的 google_merchant 局部寫入，既有商品只要 product_id 和需要調整的欄位。支援 gender、age_group、品牌、Google 分類與規格屬性。規格使用現有 key 或與商品完全相符的 name，請勿同時傳兩者。更新後重讀確認。舊單機站未宣告 merchant_feed_v1 時先升級。SEO 設定 → Merchant 只管理全站 XML、預設值及健檢，點擊問題商品會跳至商品編輯。首位管理員明確授權後可用 slimweb_merchant_settings_update 傳 defaults.brand、defaults.google_product_category 及 confirm=true，不傳 enabled 即不更動公開狀態。設定預設值會影響沒有個別值的商品。不要自行公開或送審。

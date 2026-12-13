@@ -71,7 +71,11 @@ Add other custom content only to the root slot where the user explicitly request
 6. Get a preview URL.
 7. Summarize changed sections and responsive behavior.
 
-Put page markup and CSS in `content.html`. Put the complete page script in `content.javascript` without script tags. Use the supported page-level `enabled_libraries`: `animate_css`, `aos`, `swiper`, `gsap`, `scrolltrigger`, and `scrollsmoother`. Pass `[]` when no library is needed. Do not add CDN tags manually.
+Put page markup and CSS in `content.html`. Put animation markup and CSS in `content.animation.html` and animation code in `content.animation.javascript`. The block appears below the main body and has an isolated DOM. Use the supported page-level `enabled_libraries`: `animate_css`, `aos`, `swiper`, `gsap`, `scrolltrigger`, `scrollsmoother`, and `three`. Pass `[]` when no library is needed. Do not add CDN tags manually.
+
+Use `three` for Three.js r187 on editable pages. In `content.animation.javascript`, access `window.THREE`, check WebGL 2 availability, and keep a static fallback. The managed library and isolated animation can publish directly.
+
+Use `content.animation.height` to set the frame height (160–1000 px), omit `content.animation` to preserve it, or pass null to remove it. Keep product bindings, navigation and commerce controls in the main page. Whole-page `content.javascript` is subject to the site’s MCP authorization and script validation.
 
 ## Homepage Promotion Pattern
 
