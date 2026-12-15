@@ -2,7 +2,9 @@
 
 ## SlimWeb SaaS connection check
 
-Inspect the current tools and connections first. Verify the SaaS endpoint, including aliases. With loaded tools read slimweb_guides_get index, overview and relevant topics, then check slimweb_auth_status and slimweb_sites_list. If authenticated and the list is readable, continue directly even with zero sites. Skip setup, OAuth and web login. Renew missing or expired authorization on the same connection. Enable or refresh existing tools if needed. If settings are inaccessible ask the user to confirm. Only install when the endpoint is confirmed absent. For setup help use https://slimweb.tw/ai/setup.md.
+Use the requested store language, otherwise the conversation language, with Traditional Chinese as the Chinese default. Apply it to pages, navigation, products and SEO regardless of the guide or browser language. Preserve existing languages unless asked to change them.
+
+Inspect the current tools and connections first. Verify the SaaS endpoint, including aliases. With loaded tools read slimweb_guides_get index, overview and relevant topics, then check slimweb_auth_status and slimweb_sites_list. If authenticated and the list is readable, continue directly even with zero sites. Skip setup, OAuth and web login. Renew missing or expired authorization on the same connection. Compare diagnostics.expected_tools and catalog_version to the client. Refresh tools and reopen the chat for stale lists. Do not renew authorization for a cache mismatch. If settings are inaccessible ask the user to confirm. Only install when the endpoint is confirmed absent. For setup help use https://slimweb.tw/ai/setup.md.
 
 ## Purpose
 
