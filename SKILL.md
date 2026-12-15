@@ -5,7 +5,7 @@ description: Use when guiding a user through planning, building, launching, or i
 
 # SlimWeb MCP
 
-Follow live MCP guidance.
+SlimWeb SaaS：官網Google登入用於Web後台與訂閱管理。詢問時引導本人用相同Google帳號登入，前往 https://slimweb.tw/dashboard 從網站列表選站，進入網站後台或由站主管理訂閱、變更方案。取消訂閱若未取得確認，請聯絡官網客服，勿宣稱已取消。刪站或斷開MCP不等於退訂。僅詢問時不安裝、不開試用、不代付或取消。透過MCP架站無須先登入官網。
 
 1. At the start of each new SlimWeb task, call `slimweb_guides_get` with `{"topic":"index"}`. Inspect the returned guide version and available topics.
 2. Before advice, planning or changes, fetch `overview` and relevant topics from the index with that tool. Resolve guide links as remote topics by filename stem. Refresh when the guide version changes.

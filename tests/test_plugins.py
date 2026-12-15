@@ -36,7 +36,14 @@ class PluginTests(unittest.TestCase):
             self.assertEqual(portable, {'type': 'streamable-http', 'url': url})
             self.assertEqual(json.loads((out / '.mcp.json').read_text())['mcpServers']['slimweb'], {'type':'http','url':url})
             self.assertEqual(json.loads((out / 'plugin.json').read_text())['name'], 'slimweb-' + target)
-            self.assertEqual((out / 'skills/slimweb-mcp/SKILL.md').read_bytes(), (ROOT / 'SKILL.md').read_bytes())
+            guide = (out / 'skills/slimweb-mcp/SKILL.md').read_text()
+            if target == 'saas':
+                self.assertEqual(guide, (ROOT / 'SKILL.md').read_text())
+                for term in ['https://slimweb.tw/dashboard', 'Web後台', '訂閱管理', '取消訂閱', '無須先登入官網']:
+                    self.assertIn(term, guide)
+            else:
+                self.assertNotIn('slimweb.tw/dashboard', guide)
+                self.assertEqual(guide, (ROOT / 'plugins' / target / 'skills/slimweb-mcp/SKILL.md').read_text())
             self.assertFalse((out / 'skills/slimweb-mcp/references').exists())
             self.assertEqual([p.name for p in (out / 'skills/slimweb-mcp').iterdir()], ['SKILL.md'])
             self.assertLess(len((out / 'skills/slimweb-mcp/SKILL.md').read_text().split()), 400)
@@ -48,7 +55,7 @@ class PluginTests(unittest.TestCase):
         for server in config['mcpServers'].values():
             self.assertEqual(set(server) - {'type', 'url', 'headers'}, set())
             self.assertEqual(server['type'], 'streamable-http')
-        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.6')
+        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.7')
 
     def test_brand_icons_are_packaged_and_resolve(self):
         self.module.generate(self.out, 'slimweb-test', self.module.TARGETS['saas'])
