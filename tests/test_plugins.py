@@ -39,7 +39,7 @@ class PluginTests(unittest.TestCase):
             guide = (out / 'skills/slimweb-mcp/SKILL.md').read_text()
             if target == 'saas':
                 self.assertEqual(guide, (ROOT / 'SKILL.md').read_text())
-                for term in ['https://slimweb.tw/dashboard', 'Web後台', '訂閱管理', '取消訂閱', '無須先登入官網']:
+                for term in ['slimweb_auth_status', 'slimweb_sites_list', '不重裝', 'https://slimweb.tw/dashboard', 'Web後台', '訂閱管理', '取消訂閱', '無須先登入官網']:
                     self.assertIn(term, guide)
             else:
                 self.assertNotIn('slimweb.tw/dashboard', guide)
@@ -55,7 +55,7 @@ class PluginTests(unittest.TestCase):
         for server in config['mcpServers'].values():
             self.assertEqual(set(server) - {'type', 'url', 'headers'}, set())
             self.assertEqual(server['type'], 'streamable-http')
-        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.7')
+        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.8')
 
     def test_brand_icons_are_packaged_and_resolve(self):
         self.module.generate(self.out, 'slimweb-test', self.module.TARGETS['saas'])

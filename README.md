@@ -2,6 +2,8 @@
 
 This repository maintains a thin client bootstrap and server-delivered operating guides for SlimWeb MCP.
 
+**SlimWeb SaaS** — Check the current tools and client configuration first. Reuse a verified connection even under another alias. Read the live guides, then check `slimweb_auth_status` and `slimweb_sites_list`. Resume directly on success, including an empty list. Renew expired OAuth in place. Enable or reload missing tools before considering installation. If you cannot inspect client settings, ask the user to verify them. Install only when confirmed absent.
+
 **Install MCP + Skill together:** [Unified Plugin installation guide](INSTALL.md). It includes copy-paste AI instructions, target-matched packages, a generator for a supplied complete MCP URL, and the original separate MCP + Skill fallback. Select a package by matching its manifest URL exactly to the website-provided URL; do not infer a target from a website name or default endpoint. These are self-managed plugin packages, not a claim of publication in an official public marketplace.
 
 SlimWeb MCP exposes concrete tools. The deployed guides explain how an AI should combine those tools when a user asks for outcomes such as theme design, page design, marketing campaigns, coupons, discount codes, product publishing, navigation, product categories, external CSS/JS, articles, and media uploads.

@@ -1,5 +1,9 @@
 # SlimWeb Ecommerce Build Guide
 
+## SlimWeb SaaS connection check
+
+Inspect the current tools and connections first. Verify the SaaS endpoint, including aliases. With loaded tools read slimweb_guides_get index, overview and relevant topics, then check slimweb_auth_status and slimweb_sites_list. If authenticated and the list is readable, continue directly even with zero sites. Skip setup, OAuth and web login. Renew missing or expired authorization on the same connection. Enable or refresh existing tools if needed. If settings are inaccessible ask the user to confirm. Only install when the endpoint is confirmed absent. For setup help use https://slimweb.tw/ai/setup.md.
+
 ## Purpose
 
 Use this guide to help merchants build a SlimWeb ecommerce site from zero to launch. This is not the MCP execution manual. MCP server instructions and tool descriptions define exact tool-call rules; this guide defines how to guide the user, what the AI can help with, and which setup areas matter first.

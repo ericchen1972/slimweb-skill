@@ -1,5 +1,9 @@
 # SlimWeb Plugin 安裝入口
 
+## SaaS 先檢查現有連線
+
+先核對來源及目前可用工具。已有 SlimWeb MCP 就讀 slimweb_guides_get 的 index、overview 與相關主題，再以 slimweb_auth_status 及 slimweb_sites_list 驗證。成功就直接接手原任務，零站也算成功。跳過以下安裝與登入步驟。只有授權缺少或過期才在原連線授權。未載入先比對完整網址及其他別名，啟用或重新整理工具。沒有權限檢查時先請本人核對，不要覆寫、移除或重複新增。僅確認缺少連線才依下方安裝。SaaS 的完整網址也可從 https://slimweb.tw/ai/setup.md 取得。單機版只用自己工作區的完整網址。
+
 把本頁網址和網站後台提供的「完整 MCP URL」一起交給 AI，即可請 AI 協助安裝 MCP + Skill。Plugin 將兩者包成一套，Google 登入與授權仍由本人完成。本專案提供公開原始碼及自管 marketplace 清單，**尚未宣稱上架任何官方公開 Plugin 市集**。
 
 - 統一入口：https://github.com/ericchen1972/slimweb-skill/blob/main/INSTALL.md
@@ -9,10 +13,10 @@
 
 ## AI 外掛自動安裝（推薦）
 
-ChatGPT 用戶請進入 Codex 模式，並授予 Codex 完全存取權後，複製下方文字貼給 AI。Google 登入與授權由本人完成。
+確認需要安裝後，可將下方文字交給支援設定連線的 AI。Google 登入與授權由本人完成。
 
 ```text
-請依照 https://raw.githubusercontent.com/ericchen1972/slimweb-skill/main/INSTALL.md 安裝 SlimWeb MCP + Skill。
+SaaS 請先核對 MCP 連線與身分，成功就直接接手，只有缺少連線才安裝。安裝指南 https://raw.githubusercontent.com/ericchen1972/slimweb-skill/main/INSTALL.md
 目標完整 MCP URL：［貼上此網站後台提供的完整 HTTPS MCP URL］
 先辨識目前 AI 宿主與支援的 Plugin、MCP、Skill 安裝方式，檢查已有的 SlimWeb 連線與 Skill，避免重複安裝、保留其他站台設定。若完整目標 URL 尚未提供，先向我取得，不要自行猜測或預設端點。獨立版必須保留 domain 等查詢參數。
 優先使用宿主支援的 Plugin 匯入／本機 marketplace 安裝；無此能力就使用 MCP + Skill 分開安裝。不要宣稱 ChatGPT 網頁一定能直接安裝 GitHub 本機 Plugin，也不要宣稱已上架官方市集。
