@@ -56,7 +56,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | 聯絡、詢價、報名表單寄信 | SaaS 及有提供工具的單機版 0.0.5 以上支援。先用 `slimweb_contact_settings_get` 和 `slimweb_mail_delivery_settings_get` 確認網站聯絡信箱與 SMTP，再用 `slimweb_email_form_prepare` 準備表單 | 向商家取得 1–3 個相異收件信箱。將回傳的 `html_attributes` 套在表單，以一般頁面建立或更新流程儲存。公開 HTML 不含收件地址。前台內建提交與置中成功視窗，依瀏覽器語言顯示繁中或英文，無須自訂 JavaScript。 |
 | 會員個別事務信 | member_email_preview → 使用者核准預覽 → member_email_send | 非行銷用途；To/CC/BCC 合計去重最多五個位址；同步寄送、不建立電子報。不可拿來繞過電子報收件限制 |
 | 電子報與活動信 | newsletters create/list/get/update/delete：外部 AI 編 HTML、設定 scheduled_at、管理排程 | 寄送當下所有有效會員，沒有指定名單；建立不等於寄出。SaaS 需完整 SMTP；Standalone 依部署 mailer；檢查排程器，不把 AI 行銷設定當作排程引擎 |
-| AI 客服與服務紀錄 | customer_service settings/logs：客服提示、啟用、問答額度、保存天數與紀錄查閱／刪除 | 客戶端 MCP 內容編修不需本站 AI；客服、LINE AI、後端海報需本站供應商。SaaS 用 `slimweb_ai_integration_settings_get`／`slimweb_ai_integration_settings_update` 管理供應商、金鑰及模型。客服頭像用 `avatar_media_path` 指定本站已提交的圖片。金鑰只寫，回讀只顯示是否已設定 |
+| AI 客服與服務紀錄 | customer_service settings/logs：客服提示、啟用、問答額度、保存天數與紀錄查閱／刪除 | 客戶端 MCP 內容編修不需本站 AI；客服、LINE AI、後端海報需本站供應商。SaaS 用 `slimweb_ai_integration_settings_get`／`slimweb_ai_integration_settings_update` 管理供應商和模型，金鑰由 `slimweb_secure_setup` 依委託操作或本人修改分流。客服頭像用 `avatar_media_path` 指定本站已提交的圖片。金鑰只寫，回讀只顯示是否已設定 |
 | LINE Bot 與 LINE AI | line_bot_settings、line_ai_settings、line_bot_qrcode：Bot 憑證狀態、啟用、提示與保留天數、加好友 QR | 一般公開問答不需會員綁定；會員訂單／購物車需驗證綁定。QR 不代表 webhook 或 AI 已可用；對話歷史可在後台查，Merchant MCP 無 LINE 歷史工具 |
 | LINE 圖文選單 | line_rich_menus list/get/create/publish/delete：圖像、點擊區、連結、訊息、分頁切換、剪貼簿 | 建立草稿與發布分開；Bot、AI、token、webhook 與切換目標需就緒。建議但不強制加綁定會員入口；不自動重新綁定、不推論 LIFF／會員別選單 |
 | LINE 分眾推播 | line_friends_stats、line_members_list、line_push prepare/send/status：全部好友或符合會員資料條件的已綁定會員 | 無受眾先問全部或會員；人口資料不能推測。最多五則訊息；必須展示完整受眾、訊息和所有網址，最終人工確認後才 send；accepted 不是送達，未知結果沿同一 operation 查狀態 |
@@ -241,7 +241,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_facebook_settings_get` — Read the Facebook integration fields shown in the SlimWeb admin settings, including member-login App ID, Page ID, and Facebook comments toggles..
 - `slimweb_facebook_settings_update` — Update the Facebook integration fields shown in the SlimWeb admin settings, including App ID, Page ID, and Facebook comments toggles..
 - `slimweb_notion_settings_get` — Read Notion integration configuration status.
-- `slimweb_notion_settings_update` — Update the Notion API token field shown in the SlimWeb admin settings..
+- `slimweb_secure_setup` — Plan delegated browser work (mode=plan), start authorized browser setup (mode=browser) or personal entry (default). Check the same 10-minute task using task_id.
 - `slimweb_contact_settings_get` — Read every storefront contact field editable in SlimWeb Web admin..
 - `slimweb_contact_settings_update` — Patch storefront contact settings.
 - `slimweb_mail_delivery_settings_get` — Read SlimWeb mail delivery settings, including SMTP server fields, mail server availability, and AI marketing email settings shown in the admin mail settings page.
@@ -251,7 +251,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_mail_layout_get` — Read the single shared SlimWeb email layout wrapper.
 - `slimweb_mail_layout_update` — Update the single shared SlimWeb email layout wrapper.
 - `slimweb_payment_logistics_get` — Read supported SlimWeb payment/logistics providers, current site settings and callback URLs, including PayNow 7-ELEVEN frozen pickup and pay.
-- `slimweb_payment_logistics_update` — Update supported SlimWeb payment/logistics provider credentials and enabled state.
+- `slimweb_payment_logistics_update` — Update supported SlimWeb payment/logistics non-secret settings and enabled state.
 - `slimweb_orders_list` — Search normal SlimWeb orders with the same admin filters.
 - `slimweb_orders_profit_statistics` — Calculate store net profit for paid non-cancelled orders.
 - `slimweb_orders_get` — Get one SlimWeb order by order_id or order_no, including line items and available_actions..

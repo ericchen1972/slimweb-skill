@@ -15,6 +15,9 @@ function option(name) {
 const guide = await readFile(resolve(root, 'references/capability-map.md'), 'utf8');
 const marketing = await readFile(resolve(root, 'references/marketing-campaigns.md'), 'utf8');
 const entry = await readFile(resolve(root, 'guides/overview.md'), 'utf8');
+// Embedded planners have the deployed guide tool, not the Skill's filesystem.
+const embeddedEntry = entry.replace(/\[([^\]]+)\]\(references\/([a-z0-9-]+)\.md\)/g,
+  (_, label, topic) => label + ' (`slimweb_guides_get`, `topic: ' + topic + '`)');
 const start = '<!-- BEGIN GENERATED CAPABILITY REFERENCE -->';
 const end = '<!-- END GENERATED CAPABILITY REFERENCE -->';
 let failures = 0;
@@ -42,7 +45,7 @@ if (core) await output(resolve(core, 'src/merchant-capabilities.md'), guide);
 for (const name of ['--webless-root', '--standalone-root']) {
   const consumer = option(name);
   if (!consumer) continue;
-  await output(resolve(consumer, 'resources/ai/slimweb-mcp-skill.md'), `${entry.trimEnd()}\n\n${start}\n\n${guide}\n\n${marketing}\n${end}\n`);
+  await output(resolve(consumer, 'resources/ai/slimweb-mcp-skill.md'), `${embeddedEntry.trimEnd()}\n\n${start}\n\n${guide}\n\n${marketing}\n${end}\n`);
   await output(resolve(consumer, 'docs/SLIMWEB_CAPABILITIES.md'), guide);
 }
 const installed = option('--installed-root');
