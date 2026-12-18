@@ -32,8 +32,9 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | 前台庫存數量與基本設定 | SaaS `slimweb_settings_get`／`slimweb_settings_update` 的 `hide_stock_quantity` 與 `external_product_link_target` | 開啟隱藏後商品詳情頁只顯示庫存狀態，規格切換同樣適用。實際庫存與結帳驗證照常運作。 |
 | SlimWeb 系統介紹 | SaaS 與支援此欄位的單機版可用 `slimweb_settings_get` 讀取、以 `slimweb_settings_update.show_slimweb_info` 控制頁尾連結 | 預設 `true`，任何版型都會顯示，版權留白時亦同。`false` 隱藏頁尾連結，仍可直接開啟商店的 `/about-slimweb`。修改其他設定時省略此欄位。 |
 | 正式服務條款 | SaaS `slimweb_terms_settings_get`／`slimweb_terms_settings_update` | 修改後適用前台服務條款頁。傳 `terms_html: null` 恢復預設內容。 |
-| 商品與規格庫存 | products list/get/upsert：售價、特價與期限、成本、庫存、限購、上下架、規格、圖片影片、服務商品 | 先讀完整商品；規格和數量優惠陣列會重建，省略可能清空；保留既有 variants、quantity_discounts、videos。不要藉修改商品來偷偷改促銷條件 |
-| 批次商品匯入 | products_import inspect → mapping → validate → 確認後 commit：CSV、XLSX、SQL 匯入來源 | 必須檢查欄位、規格、分類、圖片及驗證結果；SQL 檔解析不是任意 SQL 執行 |
+| 商品與規格庫存 | products list/get/upsert、inventory_list/compare/update | 先核對站台、商品及規格 SKU。只改庫存請單獨比對並保留 expected_stock。商品修改傳入規格陣列時須包含所有要保留的規格 |
+| 批次商品匯入 | products_import inspect → mapping → validate → 確認後 commit，支援 CSV、XLSX。結構化商品用 batch_upsert | 先預覽分類、規格、圖片、重複 SKU。預設 skip。更新既有商品需要商品管理權限 |
+| 跨平台對應 | products_external_link 以通路、店鋪、外部商品及規格編號綁定，inventory_list 查詢 | 只寫入 SlimWeb，外部平台更新另需其授權與可用工具。先讀 catalog-navigation |
 | 數量優惠／數量折扣 | products_get 的 quantity_discounts；products_upsert 寫 quantity、discount_percent | 目前寫入需 variant_mode=different_price；按購物車單一品項數量選最高命中門檻，整行按百分比折抵。不同規格／商品不自動合併，沒有每 N 件送 M 件的循環引擎 |
 | 優惠券 | coupon_templates list/upsert；members_coupons_issue/revoke：固定金額券、手動、全會員、消費滿額送券、生日券、商品搭配券 | issue_trigger 決定發放方式。消費滿額送券不是當筆直接折價；product_bundle 是商品送券，不是任選組合價。非生日需日期；生日沿系統效期；manual issue 只給手動券 |
 | 折扣碼 | discount_codes：結帳輸入代碼取得比例折抵、來源平台與使用成效 | 不憑空加入日期、分類限定、次數或首購欄位；以當前 schema 為準；平台欄位不代表已投放廣告 |
@@ -290,8 +291,13 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_product_image_reference_prepare` — Prepare one existing product image as an experimental ChatGPT visual reference for image-edit or related image-generation tasks.
 - `slimweb_products_upsert` — Create or update one product using Webless product database fields.
 - `slimweb_products_delete` — Delete one product and its stored product images..
-- `slimweb_products_import_inspect` — Parse a CSV, XLSX, or SQL product import source and return columns, sample rows, category context, and target schema for the AI client to create a mapping.
-- `slimweb_products_import_validate` — Validate AI-client generated product import mapping against parsed CSV, XLSX, or SQL rows.
+- `slimweb_products_inventory_list` — Page through SKU, variant stock and external links.
+- `slimweb_products_inventory_compare` — Preview stock differences without writes.
+- `slimweb_products_inventory_update` — Apply confirmed absolute quantities with expected_stock for every item.
+- `slimweb_products_external_link` — Bind or explicitly unlink merchant-authorized channel and shop identifiers.
+- `slimweb_products_batch_upsert` — Preview JSON batches with dry_run=true before confirming create, update, upsert or skip.
+- `slimweb_products_import_inspect` — Parse a CSV or XLSX product import source and return columns, sample rows, category context, and target schema for the AI client to create a mapping.
+- `slimweb_products_import_validate` — Validate AI-client generated product import mapping against CSV or XLSX rows.
 - `slimweb_products_import_commit` — Import products using an AI-client generated mapping after user confirmation.
 - `slimweb_coupon_templates_list` — List coupon templates visible in the SlimWeb admin coupon page.
 - `slimweb_coupon_templates_upsert` — Create or update a SlimWeb coupon template using the same issue_trigger rules as the admin UI.

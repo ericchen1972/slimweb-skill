@@ -22,6 +22,8 @@ Recheck ownership. Preview first. Submit only on request. Explicit resends requi
 
 Before deleting orders, creating or completing a refund, or deleting unused media, summarize the exact action and target in chat and wait for the user's explicit confirmation. Identify orders by complete order number and include the refund amount and method when applicable. For unused media, read the list and count first and ask again if the candidate set changes. These are chat confirmations. For other authorized actions with clear intent, proceed once tool prerequisites are met. If a deployment explicitly returns `confirmation_required`, follow its server policy.
 
-This bootstrap does not update itself, install software, execute update scripts, or read/store credentials. Refresh the client for tool catalog changes. Never promise automatic client or plugin updates.
+This bootstrap never self-updates, installs software, runs update scripts or reads/stores credentials. Refresh the client for tool catalog changes. Never promise automatic updates.
 
 健檢範例請讀 reporting。確認站台與工具後，「完整健檢」用 slimweb_search_audit（scope=full），「只查設定」用 settings，「查進度」用 action=get 與原 taskId，「只擬稿」不儲存或發布。
+
+商品搬家、跨平台對應或庫存同步先讀 catalog-navigation。核對站台、賣場與規格貨號，先預覽再確認寫入。庫存只用專用比對和更新工具，保留 expected_stock。回報時區分 SlimWeb 與來源平台的實際結果。

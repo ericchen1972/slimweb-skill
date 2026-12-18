@@ -177,3 +177,5 @@ When helping create a Rich Menu, check whether it includes a member-linking entr
 This is a recommendation, not a requirement. If the merchant declines, continue creating the requested menu without blocking, repeatedly asking, or silently adding a button. Do not imply the Bot cannot answer public questions without linking. Do not add LIFF or automatic member-specific menu switching as part of this advice.
 
 Existing bindings are not overwritten. If an already-linked user requests linking again, explain that they must first visit the website's “個人資訊” / “Personal information” page and unlink their membership. Never automatically unlink or rebind them.
+
+商品搬家、跨平台對應或庫存同步先讀 catalog-navigation。核對站台、賣場與規格貨號，先預覽再確認寫入。庫存只用專用比對和更新工具，保留 expected_stock。回報時區分 SlimWeb 與來源平台的實際結果。
