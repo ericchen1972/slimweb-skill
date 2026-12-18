@@ -58,7 +58,7 @@ def generate(output, name, url, refresh=False):
             # The hosted dashboard does not manage standalone subscriptions.
             bootstrap = re.sub(r'^SlimWeb SaaS：.*$', 'Follow live MCP guidance.', bootstrap, flags=re.M)
         (skill / 'SKILL.md').write_text(bootstrap)
-        metadata = {'name': name, 'version': '1.1.11' if saas else '1.1.8', 'description': 'SlimWeb MCP and complete ecommerce workflow skill', 'author': {'name': 'SlimWeb'}, 'homepage': 'https://slimweb.tw', 'repository': 'https://github.com/ericchen1972/slimweb-skill'}
+        metadata = {'name': name, 'version': '1.1.12' if saas else '1.1.9', 'description': 'SlimWeb MCP and complete ecommerce workflow skill', 'author': {'name': 'SlimWeb'}, 'homepage': 'https://slimweb.tw', 'repository': 'https://github.com/ericchen1972/slimweb-skill'}
         shutil.copytree(ROOT / 'assets', staging / 'assets')
         interface = {'displayName': 'SlimWeb', 'shortDescription': 'AI website management', 'logo': './assets/slimweb-logo.png', 'composerIcon': './assets/slimweb-logo.png'}
         dump(staging / 'plugin.json', {'$schema': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json', **metadata, 'extensions': {'com.openai': {'interface': interface}}})
