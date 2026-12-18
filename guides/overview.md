@@ -178,4 +178,4 @@ This is a recommendation, not a requirement. If the merchant declines, continue 
 
 Existing bindings are not overwritten. If an already-linked user requests linking again, explain that they must first visit the website's “個人資訊” / “Personal information” page and unlink their membership. Never automatically unlink or rebind them.
 
-商品搬家、跨平台對應或庫存同步先讀 catalog-navigation。核對站台、賣場與規格貨號，先預覽再確認寫入。庫存只用專用比對和更新工具，保留 expected_stock。回報時區分 SlimWeb 與來源平台的實際結果。
+商品搬家、跨平台對應或庫存同步先讀 catalog-navigation。主圖 primary_images、介紹圖 content_images、規格圖分開盤點。捲到商品描述末端載入延遲圖片，保留原順序。寫入後分區核對來源、回讀及前台實際載入張數，漏圖或未驗證要明說。核對站台、賣場與規格貨號，先預覽再確認寫入。庫存只用專用比對和更新工具，保留 expected_stock。回報時區分 SlimWeb 與來源平台的實際結果。

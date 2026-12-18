@@ -26,4 +26,4 @@ This bootstrap never self-updates, installs software, runs update scripts or rea
 
 健檢範例請讀 reporting。確認站台與工具後，「完整健檢」用 slimweb_search_audit（scope=full），「只查設定」用 settings，「查進度」用 action=get 與原 taskId，「只擬稿」不儲存或發布。
 
-商品搬家、跨平台對應或庫存同步先讀 catalog-navigation。核對站台、賣場與規格貨號，先預覽再確認寫入。庫存只用專用比對和更新工具，保留 expected_stock。回報時區分 SlimWeb 與來源平台的實際結果。
+商品搬家、跨平台對應或庫存同步先讀 catalog-navigation。主圖 primary_images、介紹圖 content_images、規格圖分開盤點。捲到商品描述末端載入延遲圖片，保留原順序。寫入後分區核對來源、回讀及前台實際載入張數，漏圖或未驗證要明說。核對站台、賣場與規格貨號，先預覽再確認寫入。庫存只用專用比對和更新工具，保留 expected_stock。回報時區分 SlimWeb 與來源平台的實際結果。

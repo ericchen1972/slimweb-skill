@@ -186,6 +186,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | SlimWeb 系統介紹 | SaaS 與支援此欄位的單機版可用 `slimweb_settings_get` 讀取、以 `slimweb_settings_update.show_slimweb_info` 控制頁尾連結 | 預設 `true`，任何版型都會顯示，版權留白時亦同。`false` 隱藏頁尾連結，仍可直接開啟商店的 `/about-slimweb`。修改其他設定時省略此欄位。 |
 | 正式服務條款 | SaaS `slimweb_terms_settings_get`／`slimweb_terms_settings_update` | 修改後適用前台服務條款頁。傳 `terms_html: null` 恢復預設內容。 |
 | 商品與規格庫存 | products list/get/upsert、inventory_list/compare/update | 先核對站台、商品及規格 SKU。只改庫存請單獨比對並保留 expected_stock。商品修改傳入規格陣列時須包含所有要保留的規格 |
+| 商品圖片搬移 | 主圖 primary_images、介紹圖 content_images、規格圖分開盤點 | 捲至描述末端載入延遲圖片，按原順序保存。分區核對來源、回讀與前台載入數，註明缺漏 |
 | 批次商品匯入 | products_import inspect → mapping → validate → 確認後 commit，支援 CSV、XLSX。結構化商品用 batch_upsert | 先預覽分類、規格、圖片、重複 SKU。預設 skip。更新既有商品需要商品管理權限 |
 | 跨平台對應 | products_external_link 以通路、店鋪、外部商品及規格編號綁定，inventory_list 查詢 | 只寫入 SlimWeb，外部平台更新另需其授權與可用工具。先讀 catalog-navigation |
 | 數量優惠／數量折扣 | products_get 的 quantity_discounts；products_upsert 寫 quantity、discount_percent | 目前寫入需 variant_mode=different_price；按購物車單一品項數量選最高命中門檻，整行按百分比折抵。不同規格／商品不自動合併，沒有每 N 件送 M 件的循環引擎 |
