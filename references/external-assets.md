@@ -11,7 +11,7 @@ For Google Fonts, use the native `google_font` field and follow [theme-page-work
 - Do not use external CSS/JS to bypass SlimWeb settings when a supported MCP tool exists.
 - Keep custom code scoped as narrowly as possible: page-level before global when the change is page-specific.
 - Preserve existing custom code unless replacement is explicitly requested.
-- Page visual JavaScript may use `content.animation` plus supported `enabled_libraries`: `animate_css`, `aos`, `swiper`, `gsap`, `scrolltrigger`, `scrollsmoother`, and `three`. Do not add external CDN tags manually.
+- Page visual JavaScript may use `content.animation` plus supported `enabled_libraries`: `animate_css`, `aos`, `swiper`, `gsap`, `scrolltrigger`, `scrollsmoother`, and `three`. On SaaS, a custom domain is required to save a JavaScript asset. Only that domain renders it. Platform storefronts skip saved JavaScript assets and serve built-in scripts locally. External CSS is unaffected. Custom domains and Standalone restrict jsDelivr scripts to the exact managed files and versions. A listed external asset may be blocked by that policy. Do not add external CDN tags manually.
 - Theme fragments (`navbar`, `floating_actions`, and `footer`) do not load JavaScript or Theme-level `enabled_libraries`.
 
 ## Responsive and Visual Impact

@@ -350,7 +350,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_returns_get_waybill_url` — Return a printable return-logistics waybill URL for selected return orders.
 - `slimweb_orders_update_status` — Update top-level order status.
 - `slimweb_orders_update_recipient` — Update recipient names for explicitly named orders.
-- `slimweb_orders_delete` — Permanently delete orders identified by complete order numbers supplied for this operation. Show the exact numbers in chat and wait for user confirmation.
+- `slimweb_orders_delete` — Permanently delete orders using only `order_numbers` (1–100 distinct complete numbers). Omit `order_id` and `order_no`, even when empty. Show the exact numbers in chat and wait for user confirmation.
 - `slimweb_notion_pages_search` — Search Notion pages authorized for the configured integration by title.
 - `slimweb_notion_page_get_content` — Read one authorized Notion page as safe HTML without importing it.
 - `slimweb_external_assets_list` — List external CSS or JavaScript assets configured for pages and themes..
@@ -416,8 +416,8 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_returns_create_logistics` — Create reverse logistics only when the exact provider/type appears in available_actions..
 - `slimweb_returns_cancel` — Cancel an active return and move it back to a normal completed order..
 - `slimweb_returns_complete` — Manually mark a return completed when no reverse logistics exists..
-- `slimweb_refunds_complete` — Mark an offline or manual refund complete after confirming the exact order and refund amount in chat.
-- `slimweb_refunds_create` — Create an online card refund request when the order allows it, after confirming the order, amount and provider in chat.
+- `slimweb_refunds_complete` — Supply exactly one of `order_id` or `order_no` and omit `order_numbers`. Mark an offline or manual refund complete after confirming the exact order and refund amount in chat.
+- `slimweb_refunds_create` — Supply exactly one of `order_id` or `order_no` and omit `order_numbers`. Create an online card refund request when the order allows it, after confirming the order, amount and provider in chat.
 - `slimweb_dashboard_summary` — Read dashboard KPI summary, recent orders, recent members, and low-stock products for a SlimWeb site..
 - `slimweb_settings_get` — Read the SlimWeb site name and basic settings, including `show_slimweb_info` where supported.
 - `slimweb_settings_update` — Update the SlimWeb site display name and basic settings, including the category navigation presentation mode, single active site logo, and SlimWeb introduction footer link where supported.
