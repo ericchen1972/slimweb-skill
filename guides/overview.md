@@ -29,6 +29,8 @@ Verify widths 320, 375, 430, 768, 1024, 1440, 1536, and 1800. The document scrol
 
 ## Storefront asset delivery
 
+On SlimWeb SaaS, nonblank `content.javascript` requires the site’s own custom domain and human approval. Tenant scripts run only on that domain. On a shared platform URL, omit page JavaScript and use static HTML/CSS or an isolated `content.animation` block. Omission preserves stored code. Use an empty string only for intentional removal. Standalone uses its own merchant origin.
+
 Stored content is static HTML; never submit Blade or PHP. Mark one intended above-the-fold image with `data-storefront-lcp`, provide image dimensions and responsive sources, and let the platform optimize loading. Preserve formal assets at `assets/root-elements/js/*.js` and `pages/{page_key}/assets/js/*.js`; MCP edits own only `pages/{page_key}/assets/js/90-mcp-page.js`. Stored HTML must not depend on inline executable scripts. Use only the managed third-party library allowlist and preserve the platform CSP and runtime slots.
 
 ## Purpose

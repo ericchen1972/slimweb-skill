@@ -71,6 +71,8 @@ Add other custom content only to the root slot where the user explicitly request
 6. Get a preview URL.
 7. Summarize changed sections and responsive behavior.
 
+On SlimWeb SaaS, nonblank `content.javascript` requires the site’s own custom domain and human approval. Tenant scripts run only on that domain. On a shared platform URL, omit page JavaScript and use static HTML/CSS or an isolated `content.animation` block. Omission preserves stored code. Use an empty string only for intentional removal. Standalone uses its own merchant origin.
+
 Put page markup and CSS in `content.html`. Put animation markup and CSS in `content.animation.html` and animation code in `content.animation.javascript`. The block appears below the main body and has an isolated DOM. Use the supported page-level `enabled_libraries`: `animate_css`, `aos`, `swiper`, `gsap`, `scrolltrigger`, `scrollsmoother`, and `three`. Pass `[]` when no library is needed. Do not add CDN tags manually.
 
 Use `three` for Three.js r187 on editable pages. In `content.animation.javascript`, access `window.THREE`, check WebGL 2 availability, and keep a static fallback. The managed library and isolated animation can publish directly.
