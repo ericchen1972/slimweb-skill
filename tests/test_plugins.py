@@ -18,6 +18,28 @@ class PluginTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.out = Path(self.temp.name) / 'plugin'
 
+    def test_catalog_source_order_and_stock_safety(self):
+        guide = (ROOT / 'references/catalog-navigation.md').read_text()
+        for term in ['只做一次', '不寫自動化程式', '沒有合適的才建立', '不代表同意排程']:
+            self.assertIn(term, guide)
+        for term in ['同一份來源設定', '重新取得最新資料', '不取詳情或上架', '不自動公開', '保存位置']:
+            self.assertIn(term, guide)
+        steps = ['這次做完就好，還是以後會常做？', '用戶提供的檔案', '管理後台批次匯出', '已授權的官方 API 或 MCP', 'DOM 擷取是最後手段', '後台仍缺資料才到來源前台']
+        positions = [guide.index(step) for step in steps]
+        self.assertEqual(positions, sorted(positions))
+        for term in ['空白新增範本', '商品 ID 加規格 ID', '明確的 0 才能寫零', 'slimweb_products_inventory_compare', 'slimweb_products_inventory_update', 'expected_stock']:
+            self.assertIn(term, guide)
+        for path in ['guides/overview.md', 'plugins/saas/skills/slimweb-mcp/SKILL.md', 'plugins/lujiu/skills/slimweb-mcp/SKILL.md']:
+            entry = (ROOT / path).read_text()
+            self.assertIn('catalog-navigation', entry)
+            self.assertIn('這次做完就好，還是以後會常做？', entry)
+            self.assertIn('不寫自動化程式，確認常做才建立或重用', entry)
+            self.assertLess(entry.index('管理後台找Excel'), entry.index('DOM擷取是最後手段'))
+            self.assertIn('先後台，前台只補', entry)
+            for feature in ['取得商品資訊', '取得商品列表與庫存', '上架商品', 'tokens']:
+                self.assertIn(feature, entry)
+                self.assertIn(feature, guide)
+
     def test_search_setup(self):
         skill = (ROOT / 'SKILL.md').read_text()
         for term in ['reporting', 'platform-managed', 'admin_url', 'resubmit=true', 'pending', 'indexing']:
@@ -57,7 +79,7 @@ class PluginTests(unittest.TestCase):
         for server in config['mcpServers'].values():
             self.assertEqual(set(server) - {'type', 'url', 'headers'}, set())
             self.assertEqual(server['type'], 'streamable-http')
-        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.13')
+        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.14')
 
     def test_brand_icons_are_packaged_and_resolve(self):
         self.module.generate(self.out, 'slimweb-test', self.module.TARGETS['saas'])

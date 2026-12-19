@@ -178,4 +178,4 @@ This is a recommendation, not a requirement. If the merchant declines, continue 
 
 Existing bindings are not overwritten. If an already-linked user requests linking again, explain that they must first visit the website's “個人資訊” / “Personal information” page and unlink their membership. Never automatically unlink or rebind them.
 
-商品搬家、跨平台對應或庫存同步先讀 catalog-navigation。主圖 primary_images、介紹圖 content_images、規格圖分開盤點。捲到商品描述末端載入延遲圖片，保留原順序。寫入後分區核對來源、回讀及前台實際載入張數，漏圖或未驗證要明說。核對站台、賣場與規格貨號，先預覽再確認寫入。庫存只用專用比對和更新工具，保留 expected_stock。回報時區分 SlimWeb 與來源平台的實際結果。
+商品導入、搬家、跨平台上架或商品／庫存同步先讀 catalog-navigation。用戶未說明頻率時先問「這次做完就好，還是以後會常做？」一次性直接用現有工具，不寫自動化程式，確認常做才建立或重用。主動說明重用能省時間和tokens，評估把取得商品資訊、取得商品列表與庫存、上架商品整合成一套，按需組合，避免每次另寫。先查用戶提供的檔案，再到來源管理後台找Excel／CSV匯出或批次更新範本，再查已授權API／MCP。DOM擷取是最後手段，先後台，前台只補允許取得的缺漏，絕不推算庫存。分別核對主圖primary_images、介紹圖content_images、規格圖。需查頁面時捲到描述末端載入延遲圖片，保留順序。核對站台、賣場與規格貨號，先預覽再確認寫入。庫存只用專用比對和更新工具，保留expected_stock。寫入後核對回讀，商品導入另核對前台實際載入張數，說明缺漏及未驗證處。分開回報SlimWeb與來源端結果。
