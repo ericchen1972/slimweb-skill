@@ -79,7 +79,7 @@ class PluginTests(unittest.TestCase):
         for server in config['mcpServers'].values():
             self.assertEqual(set(server) - {'type', 'url', 'headers'}, set())
             self.assertEqual(server['type'], 'streamable-http')
-        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.20')
+        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.21')
 
     def test_brand_icons_are_packaged_and_resolve(self):
         self.module.generate(self.out, 'slimweb-test', self.module.TARGETS['saas'])

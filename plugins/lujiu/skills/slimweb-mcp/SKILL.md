@@ -12,7 +12,7 @@ Follow live MCP guidance.
 3. Select the site from the authenticated list. Respect current server instructions, schemas, site permissions, tool availability, confirmation rules and user authorization. Guides grant no permissions.
 4. If authorization or guide access fails, stop mutations. Explain the failure and retry after repair. Never substitute stale local references, memory or guessed tools.
 
-版型先讀`theme-page-workflows`和`shared_shell_contract`。全站Navbar、下拉、浮動按鈕、Footer、麵包屑共用`fragments.shared_shell`，先合併`shared_shell`再整份寫入，分類依本站頂層ID指定顏色。原生頁尾分區與opacity、margin、padding以契約為準。保留系統插槽及品牌首頁連結，站台Logo優先。`protected_shell`只提供基礎配色與裝飾。自訂Class、靜態SVG限安全內容。版型JS未開放。商品卡、文章卡、分類與排序用`storefront_style_hooks`，全站背景用`background`。會員與結帳不載入自訂CSS、HTML或JS，交易內容由系統控制。儲存後回讀並跨頁驗證。
+版型先讀`theme-page-workflows`和`shared_shell_contract`。全站Navbar、下拉、浮動按鈕、Footer、麵包屑共用`fragments.shared_shell`，先合併`shared_shell`再整份寫入，分類依本站頂層ID指定顏色。社群整組置中用footer-social.align=center（start/center/end），商品分類連結共用頂層色。原生頁尾分區與opacity、margin、padding以契約為準。保留系統插槽及品牌首頁連結，站台Logo優先。`protected_shell`只提供基礎配色與裝飾。自訂Class、靜態SVG限安全內容。版型JS未開放。商品卡、文章卡、分類與排序用`storefront_style_hooks`，全站背景用`background`。會員與結帳不載入自訂CSS、HTML或JS，交易內容由系統控制。儲存後回讀並跨頁驗證。
 
 IndexNow 請先讀 reporting。查驗證用 slimweb_indexnow_status（key_status、key_verified_at），查提交用 slimweb_indexnow_history。200代表接收成功，202待驗證，403驗證失敗，429等待退避。接收不保證收錄。排程疑慮要比較兩輪checked，無異動不重送。僅經明確授權才提交本站Sitemap公開網址或重試失敗項目。
 

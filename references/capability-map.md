@@ -226,7 +226,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_themes_create_from_theme` — Create a new inactive theme by cloning the shell, root assets, and style profile of an explicit non-Default source Theme.
 - `slimweb_themes_activate` — Set a theme/page style scheme as the active storefront theme when explicitly requested.
 - `slimweb_themes_delete` — Delete a non-Default theme/page style scheme and its stored template contents.
-- 原生頁尾可用 `footer-map`、`footer-contact`、`footer-contact-item`、`footer-social`、`footer-bottom` 控制地圖框、聯絡區、各列、社群按鈕與版權列。`opacity` 是背景不透明度（整數 0–100），`padding` 和 `margin` 接受整數 0–32 像素或 [上下, 左右]。保留原生資料與連結，勿覆寫成靜態 HTML。
+- 共用屬性 `align` 只接受 `start`、`center`、`end`。合併現有元件後設定 `components.footer-social.align` 為 `center`，整組社群按鈕就會在一般、會員與結帳頁置中。商品列表的分類連結依 `categories` 共用 Navbar 頂層 ID 配色，子分類沿用所屬頂層色。不要按順序或名稱套色。原生頁尾可用 `footer-map`、`footer-contact`、`footer-contact-item`、`footer-social`、`footer-bottom` 控制地圖框、聯絡區、各列、社群按鈕與版權列。`opacity` 是背景不透明度（整數 0–100），`padding` 和 `margin` 接受整數 0–32 像素或 [上下, 左右]。保留原生資料與連結，勿覆寫成靜態 HTML。
 - `slimweb_theme_shell_get_context` — Read storefront_style_hooks, background, background_contract, protected_shell, protected_shell_contract, shared_shell and shared_shell_contract. Check shared_fragments and site category IDs.
 - `slimweb_themes_update_root_elements` — Update the fixed navbar, floating_actions, and footer root fragments, storefront CSS, validated background and protected_shell. Merge and replace fragments.shared_shell once for all storefront pages. No raw CSS or scripts on member and checkout pages.
 - `slimweb_theme_style_profile_get` — Read the editable style summary/profile for a theme so visual design can stay consistent with prior user requests..
