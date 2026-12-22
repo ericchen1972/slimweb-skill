@@ -25,6 +25,16 @@ Use this when the user asks for theme design, page design, homepage updates, lan
 
 Do not treat `Default` as a theme-shell editing target. Default page content and custom theme shell/root elements are separate concepts.
 
+### Styling and icons in Theme root fragments
+
+Theme root fragments support custom HTML classes and static inline SVG. Use unique class prefixes and define the matching CSS in the theme. Keep SVG references inside each icon. No scripts, event handlers, foreignObject, external references or SVG animation elements. Use presentation attributes such as `stroke="currentColor"`, not inline executable markup. For example:
+
+```html
+<a class="shop-contact" href="/contact"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" d="M3 5h18v14H3Z M3 5l9 7 9-7"/></svg>Contact</a>
+```
+
+Keep SVG IDs unique across the page. Use CSS for motion. Theme JavaScript and theme-level libraries remain unsupported. Preserve the three required navbar slots. Read back `root_fragments` with `slimweb_theme_shell_get_context` and verify the rendered icons. Older deployments may strip classes or SVG. These rules do not extend to page body, product or article HTML.
+
 Theme root slots are fixed; arbitrary user-defined static HTML remains allowed inside each root slot. Every Theme navbar has exactly three runtime slots, independent of `website_type` and reference content:
 
 1. Exactly one empty static `div`, `nav`, or `header` with `data-storefront-primary-navigation-slot`.
