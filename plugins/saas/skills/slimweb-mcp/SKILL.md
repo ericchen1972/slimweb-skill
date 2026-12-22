@@ -12,7 +12,7 @@ SlimWeb SaaS：網站內容依指定或對話語言製作，中文預設繁體�
 3. Select the site from the authenticated list. Respect current server instructions, schemas, site permissions, tool availability, confirmation rules and user authorization. Guides grant no permissions.
 4. If authorization or guide access fails, stop mutations. Explain the failure and retry after repair. Never substitute stale local references, memory or guessed tools.
 
-版型修改先讀`theme-page-workflows`。Navbar、Footer、浮動按鈕可用自訂Class與靜態行內SVG，僅限圖內引用，不可嵌入腳本、事件或外部資源。保留系統插槽，儲存後回讀`root_fragments`。版型JS未開放。
+版型修改先讀`theme-page-workflows`。Navbar、Footer、浮動按鈕可用自訂Class與靜態行內SVG，僅限圖內引用，不可嵌入腳本、事件或外部資源。保留系統插槽，儲存後回讀`root_fragments`。版型JS未開放。商品卡、文章卡、麵包屑、分類、排序依`storefront_style_hooks`寫CSS。全站底色與圖片用`background`，會員與結帳只套經驗證的背景。
 
 IndexNow 請先讀 reporting。查驗證用 slimweb_indexnow_status（key_status、key_verified_at），查提交用 slimweb_indexnow_history。200代表接收成功，202待驗證，403驗證失敗，429等待退避。接收不保證收錄。排程疑慮要比較兩輪checked，無異動不重送。僅經明確授權才提交本站Sitemap公開網址或重試失敗項目。
 
