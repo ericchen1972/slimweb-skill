@@ -59,7 +59,7 @@ class PluginTests(unittest.TestCase):
             self.assertEqual(json.loads((out / '.mcp.json').read_text())['mcpServers']['slimweb'], {'type':'http','url':url})
             self.assertEqual(json.loads((out / 'plugin.json').read_text())['name'], 'slimweb-' + target)
             guide = (out / 'skills/slimweb-mcp/SKILL.md').read_text()
-            for term in ['storefront_style_hooks', 'background', 'protected_shell', 'primary_images', 'content_images', '規格圖', '延遲圖片', '前台實際載入']:
+            for term in ['storefront_style_hooks', 'background', 'protected_shell', 'shared_shell_contract', 'fragments.shared_shell', 'primary_images', 'content_images', '規格圖', '延遲圖片', '前台實際載入']:
                 self.assertIn(term, guide)
             if target == 'saas':
                 self.assertEqual(guide, (ROOT / 'SKILL.md').read_text())
@@ -79,7 +79,7 @@ class PluginTests(unittest.TestCase):
         for server in config['mcpServers'].values():
             self.assertEqual(set(server) - {'type', 'url', 'headers'}, set())
             self.assertEqual(server['type'], 'streamable-http')
-        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.18')
+        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.19')
 
     def test_brand_icons_are_packaged_and_resolve(self):
         self.module.generate(self.out, 'slimweb-test', self.module.TARGETS['saas'])
