@@ -201,7 +201,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | 訂單查詢與履約 | orders list/get、狀態／收件人更新、建立物流、手動出貨、列印託運單 URL | 僅對 available_actions 提供的供應商／通路執行；出貨標記不是建立寄件單。狀態／收件人／刪單需本次指令完整訂單號；讀取列印可用查詢結果，工具不控制印表機 |
 | 退貨與退款 | returns_pending、逆物流、取消／完成退貨、refunds create/complete | 目前退貨為整單；逆物流與線上退款依 available_actions。手動記錄退款不是實際匯款；未知 unknown 結果先對帳，不重複建單 |
 | 電子發票 | invoice_settings、invoices list/get/create/issue/sync/void/allowance：訂單或獨立交易草稿、開立、作廢、折讓 | ECPay／ezPay 與金流憑證分開；草稿不等於開立；目前台幣含稅一般應稅 5%。財務操作依明確確認與穩定 key；折讓須買方同意；自動開立只作用於啟用後合格事件，未知結果先 sync |
-| 前台版型樣式 | 依 shell context 的 `storefront_style_hooks` 設定商品卡、文章卡、麵包屑、分類與排序的 CSS。以 `background` 設定全站底色和各尺寸圖片 | 會員與結帳僅套用受限背景。保留系統交易、排序與導覽行為，詳見 theme-page-workflows |
+| 前台版型樣式 | 依 shell context 的 `storefront_style_hooks` 設定商品卡、文章卡、麵包屑、分類與排序的 CSS。以 `background` 設定全站底色和各尺寸圖片 | 會員與結帳套用背景與 `protected_shell` 外框設定，表單和交易內容由系統控制。保留系統交易、排序與導覽行為，詳見 theme-page-workflows |
 | Theme 與全站風格 | themes、theme_shell、theme_style_profile、design_context、site_theme_mode：導覽列、浮動按鈕、頁尾、root CSS、設計摘要 | Theme 與頁面內文分開；Default 不可寫 root；啟用需明確要求；保留 runtime slots、Tailwind、響應式與覆蓋層驗證 |
 | 首頁與自訂頁面 | pages list/check_title/get_content/create/update/delete、preview：首頁、品牌頁、活動頁、FAQ、政策說明 | index 與自訂頁可編輯；其餘固定系統頁不可任意改內文／刪除。活動頁文案不會啟用折扣；JS 與 enabled_libraries 依工具規則 |
 | 文章與 Notion 匯入 | articles、notion_pages_search／page_get_content：寫文章、搜尋授權內容、建立或更新匯入文章 | 文章與頁面不同；標題消歧義、16:9 封面、讀取現況；Notion 必須授權，匯入不是無限制自動同步 |
@@ -379,8 +379,8 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 - `slimweb_themes_create_from_theme` — Create a new inactive theme by cloning the shell, root assets, and style profile of an explicit non-Default source Theme.
 - `slimweb_themes_activate` — Set a theme/page style scheme as the active storefront theme when explicitly requested.
 - `slimweb_themes_delete` — Delete a non-Default theme/page style scheme and its stored template contents.
-- `slimweb_theme_shell_get_context` — Read storefront_style_hooks, background and background_contract. Return reference-only JSON describing the fixed navbar, floating_actions, and footer theme slots, real storefront shell data, the mandatory primary-navigation, member-auth, and cart presentation slots, current category navigation mode, both runtime states, canonical CSS hooks, factual website_type context, and the current MCP-managed root CSS.
-- `slimweb_themes_update_root_elements` — Update the fixed navbar, floating_actions, and footer root fragments, storefront CSS and validated body background. Omit background to retain it or pass null to clear it.
+- `slimweb_theme_shell_get_context` — Read storefront_style_hooks, background, background_contract, protected_shell and protected_shell_contract. Return reference-only JSON describing the fixed navbar, floating_actions, and footer theme slots, real storefront shell data, the mandatory primary-navigation, member-auth, and cart presentation slots, current category navigation mode, both runtime states, canonical CSS hooks, factual website_type context, and the current MCP-managed root CSS.
+- `slimweb_themes_update_root_elements` — Update the fixed navbar, floating_actions, and footer root fragments, storefront CSS, validated background and protected_shell. Omit either field to retain it. Null clears the background or restores automatic shell styling respectively.
 - `slimweb_theme_style_profile_get` — Read the editable style summary/profile for a theme so visual design can stay consistent with prior user requests..
 - `slimweb_theme_style_profile_upsert` — Create or update a theme style summary/profile with user intent, visual keywords, color, typography, layout, illustration, and avoid notes..
 - `slimweb_theme_style_profile_append_request` — Append one user request/change note to a theme style profile history without replacing the existing profile..

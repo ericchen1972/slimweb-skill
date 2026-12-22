@@ -84,7 +84,7 @@ When the user asks where to start, says they are new, or asks what is still miss
 5. Treat `backdrop-filter`, `filter`, `transform`, `contain`, and `perspective` on navbar ancestors as fixed-overlay hazards. Webless portals canonical overlays outside the Theme navbar, but acceptance still must open auth, mobile-menu, and cart overlays and confirm their rectangles stay inside the viewport.
 6. Verify 1536px and 1800px in addition to the standard mobile/tablet/1440 widths. The canonical full desktop navigation begins at 2xl, so 1440px alone cannot prove the desktop navbar. At wide widths, measure that ordinary links share one row and the header remains compact.
 
-Use `storefront_style_hooks` from `slimweb_theme_shell_get_context` for CSS on product and article cards, breadcrumbs, category navigation and sorting. Use the structured `background` field for site-wide body styling. Login, member and checkout pages only inherit validated background settings from these controls. Read `theme-page-workflows` for field limits, fallback and verification.
+Use `storefront_style_hooks` from `slimweb_theme_shell_get_context` for CSS on product and article cards, breadcrumbs, category navigation and sorting. Use the structured `background` field for site-wide body styling. For login, profile, orders, checkout and completion, read `protected_shell_contract` and match the platform shell with `protected_shell`. Only validated decoration is shared. Forms and transaction content stay native. Read `theme-page-workflows` for field limits, fallback and verification.
 
 ## Categories And Menu Links
 
