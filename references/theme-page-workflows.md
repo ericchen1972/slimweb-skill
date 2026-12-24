@@ -20,12 +20,16 @@ Use this when the user asks for theme design, page design, homepage updates, lan
 | 導覽與會員 | navbar、button、round、light、menu、row、row-active。保留 Logo、系統插槽與連結。核對桌機多層下拉、會員選單、手機抽屜與焦點。 |
 | 購物車 | cart-panel、cart-item、cart-remove、cart-checkout。核對空／有商品、長品名、金額、移除和結帳入口，手機浮層不可被裁切。 |
 | 麵包屑與分類 | breadcrumb、categories 用本站頂層 ID。子類沿用父色。分類卡用 category hooks。只有明確要求分類圖時才另讀 slimweb_categories_list，核對 ID 和裁切後用 slimweb_categories_upsert，只傳必要欄位，保留排序、父層及圖示。 |
+| 商品排序下拉 | 查 storefront_style_hooks.sorting。收合時檢查 [data-storefront-sort]、[data-sort-label]、[data-sort-select] 的目前值與 [data-sort-chevron] 箭頭。展開時檢查 [data-sort-dropdown][open]、[data-sort-panel] 面板、[data-sort-option] 一般列、:hover、:focus-visible、[data-sort-option][aria-current="true"] 選中列與 [data-sort-check] 勾號。預設沿用 menu、row、row-active 材質。只改排序時用版型 CSS 限定上述選擇器，勿連動導覽列。舊站未列出面板時，只調整已支援部分並回報系統選單限制。 |
 | 商品與文章 | 用 product、article、sorting 等公開 hooks 檢查卡片、圖、標籤、標題、價格、操作、排序、動態載入及詳情頁相關商品。不要推定整個詳情頁可編輯。 |
 | 頁尾與浮動 | footer、footer-map、footer-contact、footer-contact-item、footer-social、footer-bottom、footer-link、floating。逐一查地址換行、社群對齊、地圖和遮擋。 |
 | 首頁與自訂頁 | 內容獨立管理。獲授權後依 Page Design Pattern 讀現有頁再改，保留互動與資源。 |
 | 登入、註冊、會員、訂單、結帳與完成頁 | 依 shared_shell_contract 和 protected_shell_contract 核對共用外框、背景及裝飾。保留系統表單與交易邏輯，不注入 CSS、HTML 或 JS。 |
 
 用 slimweb_themes_update_root_elements 修改外框。依契約合併現有 fragments.shared_shell 完整物件，例：只換 menu 的 media_path 也要保留其他元件和分類配色。核對 color、radius、shadow、align、opacity、margin、padding 可用值。公開頁 CSS 從 root_css.current_css 合併，保留無關規則。用 style profile 記錄設計決策及素材用途。
+
+### 商品排序下拉驗收
+在有商品的分類實際打開選單，比對版型材質、文字對比與選取標記。桌機及手機確認未被商品卡遮住、無溢出，並驗證手機單雙欄切換。測試方向鍵、Enter、Esc 和外部點擊。切換價格排序後確認網址保留分類、回第一頁、目前值與勾號一致，分頁與動態載入沿用排序。保留系統 GET 表單、sort 值、語系與操作行為，不自行插入第二個下拉。
 
 ### 交付前逐項驗收
 建立「頁面 × 元件 × 裝置 × 狀態」清單。全站任務涵蓋上表以及文章內頁、商品內頁。每項標示已驗證、保留、不適用、受限或未驗證並附原因。儲存後回讀並比對，另用目標版型預覽核對手機、平板、一般與寬桌機。檢查收合、展開、滑鼠移入、鍵盤焦點、選取、禁用、空狀態、載入後、登入前後與長文。逐頁找遺漏的預設樣式、對比不足、文字溢出、遮擋、點擊區及裁圖問題。修正後重測受影響頁面。不可為驗證而啟用、下單、付款或修改真實購物車。無瀏覽器、缺登入或測試資料時清楚區分回讀成功與畫面未驗證。交付摘要列明已改區域、未驗證項目、限制、預覽連結與實際啟用狀態。

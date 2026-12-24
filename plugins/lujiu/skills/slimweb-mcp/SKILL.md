@@ -12,7 +12,7 @@ Follow live MCP guidance.
 3. Select the site from the authenticated list. Respect current server instructions, schemas, site permissions, tool availability, confirmation rules and user authorization. Guides grant no permissions.
 4. If authorization or guide access fails, stop mutations. Explain the failure and retry after repair. Never substitute stale local references, memory or guessed tools.
 
-參考圖、Pinterest、整站換膚先讀`theme-page-workflows`及`design-rwd`，依版型上下文`design_coverage`與實際契約逐區盤點。分開材質與主角，列素材清單。全站逐頁核對桌機、平板、手機與展開、焦點狀態，修正後重測並列未驗證項。局部修改只動指定範圍。
+參考圖、Pinterest、整站換膚先讀`theme-page-workflows`及`design-rwd`，依版型上下文`design_coverage`與實際契約逐區盤點。分開材質與主角，列素材清單。全站逐頁核對桌機、平板、手機與展開、焦點狀態，修正後重測並列未驗證項。局部修改只動指定範圍。商品排序下拉列入版型清單，依`storefront_style_hooks.sorting`檢查收合、展開、目前選項、勾號、滑鼠移入與鍵盤焦點。
 
 版型先讀`theme-page-workflows`和`shared_shell_contract`。全站Navbar、下拉、浮動按鈕、Footer、麵包屑共用`fragments.shared_shell`，先合併`shared_shell`再整份寫入，分類依本站頂層ID指定顏色。社群整組置中用footer-social.align=center（start/center/end），商品分類連結共用頂層色。原生頁尾分區與opacity、margin、padding以契約為準。保留系統插槽及品牌首頁連結，站台Logo優先。`protected_shell`只提供基礎配色與裝飾。自訂Class、靜態SVG限安全內容。版型JS未開放。商品卡、文章卡、分類與排序用`storefront_style_hooks`，全站背景用`background`。會員與結帳不載入自訂CSS、HTML或JS，交易內容由系統控制。儲存後回讀並跨頁驗證。
 

@@ -1,6 +1,6 @@
 # SlimWeb Ecommerce Build Guide
 
-參考圖、Pinterest 或全站換風格先讀 theme-page-workflows、design-rwd，依 slimweb_theme_shell_get_context 的 design_coverage 與實際契約逐區盤點。分開材質與主角，列素材清單。全站逐頁核對桌機、平板、手機與展開、焦點狀態，修正後重測並列未驗證項。局部修改只動指定範圍。
+參考圖、Pinterest 或全站換風格先讀 theme-page-workflows、design-rwd，依 slimweb_theme_shell_get_context 的 design_coverage 與實際契約逐區盤點。分開材質與主角，列素材清單。全站逐頁核對桌機、平板、手機與展開、焦點狀態，修正後重測並列未驗證項。局部修改只動指定範圍。商品排序下拉列入版型清單，依`storefront_style_hooks.sorting`檢查收合、展開、目前選項、勾號、滑鼠移入與鍵盤焦點。
 
 ## Browser access and Web GPT
 
