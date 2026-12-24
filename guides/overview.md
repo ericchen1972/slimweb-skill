@@ -1,5 +1,7 @@
 # SlimWeb Ecommerce Build Guide
 
+參考圖、Pinterest 或全站換風格先讀 theme-page-workflows、design-rwd，依 slimweb_theme_shell_get_context 的 design_coverage 與實際契約逐區盤點。分開材質與主角，列素材清單。全站逐頁核對桌機、平板、手機與展開、焦點狀態，修正後重測並列未驗證項。局部修改只動指定範圍。
+
 ## Browser access and Web GPT
 
 Check actual available tools first for every request. Complete the authorized MCP steps that do not need a browser, including reading current settings. For a client without access to the signed-in browser (such as Web GPT without a connected browser), do not claim to see tabs, ask for browser control or use browser mode. Explain exactly what remains and why. Give the shortest relevant menu path and a clickable personal setup link when available. For multi-step third-party console work, offer desktop Codex with the signed-in Chrome tab and a ready-to-use instruction naming the site and remaining task. Never include a secret or private task URL in a handoff prompt. Do not send the user to Codex if MCP can complete the task. If setup is absent on an older installation, guide the user through Web Admin or the site update first.
