@@ -22,7 +22,7 @@ def get(url):
     with build_opener(NoRedirect).open(Request(url, headers={'User-Agent':'SlimWeb-Commerce-Discovery/1'}), timeout=12) as response:
         data = response.read(4194305)
         if len(data) > 4194304:
-            raise ValueError('Response exceeds 4 MiB. Use the complete /sites/... URL.')
+            raise ValueError('Response exceeds 4 MiB. Verify the store homepage URL.')
         return data.decode('utf-8-sig')
 
 def site(url, origin):
@@ -51,24 +51,51 @@ def discover(url, read=get):
             or not re.fullmatch(r'[a-zA-Z0-9.-]+(:443)?', p.netloc)):
         raise ValueError('Use a trusted public HTTPS storefront URL without credentials.')
     origin = 'https://' + p.netloc.lower()
-    base = site(url, origin)
-    if not base:
-        page = origin + (p.path or '/')
-        links = Links(page, origin)
-        links.feed(read(page))
-        if len(links.bases) != 1:
-            raise ValueError('No unique store. Supply the full storefront URL containing /sites/<callback_code>.')
-        base = links.bases.pop()
-    api = base + '/api/commerce/v1'
-    guide = read(base + '/commerce.md')
-    if not any(line.strip() == 'Base URL ' + api for line in guide.splitlines()):
-        raise ValueError('Unexpected guide or store origin. Verify the canonical store URL.')
+    path = p.path.rstrip('/')
+    if path.endswith('/commerce.md'):
+        path = path[:-len('/commerce.md')]
+    if any(part in ('.', '..') for part in path.split('/')) or not re.fullmatch(r'[/A-Za-z0-9_~.-]*', path):
+        raise ValueError('Provide a clean public store URL.')
+    base = origin + path
+    try:
+        guide = read(base + '/commerce.md')
+    except HTTPError as error:
+        error.close()
+        if error.code != 404:
+            raise
+        guide = ''
+    # Legacy deep links are hints only after the supplied URL has no guide.
+    if not guide.strip() or guide.lstrip().startswith('<'):
+        candidate = site(base, origin)
+        if not candidate:
+            page = base + '/'
+            links = Links(page, origin)
+            links.feed(read(page))
+            if len(links.bases) == 1:
+                candidate = links.bases.pop()
+        if not candidate or candidate == base:
+            raise ValueError('No unique Commerce guide. Verify the store homepage and API availability.')
+        base = candidate
+        guide = read(base + '/commerce.md')
+    lines = [line.strip() for line in guide.splitlines() if line.strip()]
+    declared = [line[9:].strip().rstrip('/') for line in lines if line.startswith('Base URL ')]
+    if not lines or lines[0] != '# SlimWeb Commerce v1' or len(declared) != 1:
+        raise ValueError('Expected one Base URL in a SlimWeb Commerce v1 guide.')
+    api = declared[0]
+    if not api.startswith(base + '/') or not re.fullmatch(r'[A-Za-z0-9_~-]+(?:/[A-Za-z0-9_~-]+)*', api[len(base)+1:]):
+        raise ValueError('Unexpected API origin or path. Verify the canonical store URL.')
     info = json.loads(read(api + '/store'))
-    page = json.loads(read(api + '/products?limit=20'))
-    if not (isinstance(info,dict) and info.get('name') and info.get('currency') and
-            isinstance(page,dict) and isinstance(page.get('items'),list)):
-        raise ValueError('Unexpected Commerce v1 response.')
-    return {'store_url':base, 'api':api, 'store':info, 'first_page':page}
+    if not isinstance(info, dict) or not info.get('name') or not info.get('currency'):
+        raise ValueError('Unexpected store response.')
+    limits = info.get('limits', {})
+    size = limits.get('page', 20) if isinstance(limits, dict) else None
+    if type(size) is not int or size < 1:
+        raise ValueError('Invalid page limit.')
+    page = json.loads(read(api + '/products?limit=' + str(min(20, size))))
+    if not isinstance(page, dict) or not isinstance(page.get('items'), list):
+        raise ValueError('Unexpected catalog response.')
+    mode = 'popup-v1' if info.get('member_sharing') == 'popup-v1' else 'guest'
+    return {'store_url':base, 'api':api, 'store':info, 'member_mode':mode, 'first_page':page}
 
 if __name__ == '__main__':
     if len(sys.argv) != 2:
@@ -76,6 +103,6 @@ if __name__ == '__main__':
     try:
         print(json.dumps(discover(sys.argv[1]), ensure_ascii=False, indent=2))
     except HTTPError as err:
-        sys.exit('HTTP %s. Check the final storefront URL and SaaS availability. Respect Retry-After on 429.' % err.code)
+        sys.exit('HTTP %s. Check the final storefront URL and Commerce API availability. Respect Retry-After on 429.' % err.code)
     except (ValueError, OSError, URLError) as err:
         sys.exit(str(err))

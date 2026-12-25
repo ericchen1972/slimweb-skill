@@ -1,6 +1,6 @@
 # SlimWeb AI Skill and Knowledge Pack
 
-**Public storefront integration** · [slimweb-commerce-api](https://github.com/ericchen1972/slimweb-commerce-api) is included in the SaaS plugin starting with 1.1.24. External developers can use that repository and a public store URL alone. No merchant MCP connection or credentials are needed. The canonical source here is [skills/slimweb-commerce-api](skills/slimweb-commerce-api). Publish only that subtree to the independent repository.
+**Public storefront integration** · [slimweb-commerce-api](https://github.com/ericchen1972/slimweb-commerce-api) is included in both SaaS and standalone plugins. Discovery reads commerce.md and checks the live store capabilities. External developers can use that repository and a public store URL alone. No merchant MCP connection or credentials are needed. The canonical source here is [skills/slimweb-commerce-api](skills/slimweb-commerce-api). Publish only that subtree to the independent repository.
 
 This repository maintains a thin client bootstrap and server-delivered operating guides for SlimWeb MCP.
 

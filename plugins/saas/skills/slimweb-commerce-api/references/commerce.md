@@ -1,6 +1,6 @@
 # Commerce v1
 
-API = STORE + `/api/commerce/v1`. Append paths without dropping the store prefix. Use HTTPS, anonymous requests (browser credentials omitted), JSON for POST, and the store's integer currency units. No conversion to cents. Respect smaller advertised limits. Keep requests under 8192 bytes.
+API is the verified Base URL declared in STORE/commerce.md. Keep STORE as the public storefront prefix for checkout and optional sharing. Append paths without dropping the store prefix. Use HTTPS, anonymous requests (browser credentials omitted), JSON for POST, and the store's integer currency units. No conversion to cents. Respect smaller advertised limits. Keep requests under 8192 bytes.
 
 ## Read the catalog
 
@@ -36,6 +36,6 @@ Identical lines merge and the pass price covers that line's combined quantity. P
 
 ## Recovery
 
-- 404 on store or guide means check canonical URL, SaaS availability and store status. A missing product should disable its purchase.
+- 404 on store or guide means check canonical URL, Commerce v1 availability and store status. A missing product should disable its purchase.
 - 409 means refresh and reconfirm availability, quantity limits and price. 410 means expired or already claimed. Check the existing cart before requesting another handoff.
 - 415/422 means correct JSON, fields, IDs or UUID. On 429 respect Retry-After. Back off on network or server failures, retain selections and reuse the same pending key. Do not loop blindly.

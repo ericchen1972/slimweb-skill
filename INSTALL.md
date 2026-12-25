@@ -1,6 +1,6 @@
 # SlimWeb Plugin 安裝入口
 
-外部開發者只需 [slimweb-commerce-api](https://github.com/ericchen1972/slimweb-commerce-api) 與公開商店網址，直接讀取該庫根目錄 SKILL.md 即可，略過下方商家 MCP 安裝。SaaS Plugin 1.1.24 起也內含相同 API Skill 及參考文件。
+外部開發者只需 [slimweb-commerce-api](https://github.com/ericchen1972/slimweb-commerce-api) 與公開商店網址，直接讀取該庫根目錄 SKILL.md 即可，略過下方商家 MCP 安裝。SaaS 1.1.25 與單機版 1.1.21 起內含同一份 API Skill，依商店回應辨識能力。
 
 ## SaaS 先檢查現有連線
 

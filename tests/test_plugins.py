@@ -62,13 +62,15 @@ class PluginTests(unittest.TestCase):
             for term in ['storefront_style_hooks', 'background', 'protected_shell', 'shared_shell_contract', 'fragments.shared_shell', 'primary_images', 'content_images', '規格圖', '延遲圖片', '前台實際載入']:
                 self.assertIn(term, guide)
             public = out / 'skills/slimweb-commerce-api'
-            self.assertEqual(public.exists(), target == 'saas')
+            self.assertTrue(public.is_dir())
+            version = '1.1.25' if target == 'saas' else '1.1.21'
+            self.assertEqual(json.loads((out / 'plugin.json').read_text())['version'], version)
+            for path in ['SKILL.md', 'agents/openai.yaml', 'references/commerce.md',
+                         'references/member.md', 'scripts/discover.py', 'README.md']:
+                source = ROOT / 'skills/slimweb-commerce-api' / path
+                self.assertEqual((public / path).read_bytes(), source.read_bytes())
+                self.assertEqual((ROOT / 'plugins' / target / 'skills/slimweb-commerce-api' / path).read_bytes(), source.read_bytes())
             if target == 'saas':
-                for path in ['SKILL.md', 'agents/openai.yaml', 'references/commerce.md',
-                             'references/member.md', 'scripts/discover.py', 'README.md']:
-                    source = ROOT / 'skills/slimweb-commerce-api' / path
-                    self.assertEqual((public / path).read_bytes(), source.read_bytes())
-                    self.assertEqual((ROOT / 'plugins/saas/skills/slimweb-commerce-api' / path).read_bytes(), source.read_bytes())
                 self.assertEqual(guide, (ROOT / 'SKILL.md').read_text())
                 for term in ['中文預設繁體', 'diagnostics.expected_tools', 'catalog_version', 'slimweb_auth_status', 'slimweb_sites_list', '不重裝', 'https://slimweb.tw/dashboard', 'Web後台', '訂閱管理', '取消訂閱', '無須先登入官網']:
                     self.assertIn(term, guide)
@@ -86,7 +88,7 @@ class PluginTests(unittest.TestCase):
         for server in config['mcpServers'].values():
             self.assertEqual(set(server) - {'type', 'url', 'headers'}, set())
             self.assertEqual(server['type'], 'streamable-http')
-        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.24')
+        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.25')
 
     def test_brand_icons_are_packaged_and_resolve(self):
         self.module.generate(self.out, 'slimweb-test', self.module.TARGETS['saas'])
