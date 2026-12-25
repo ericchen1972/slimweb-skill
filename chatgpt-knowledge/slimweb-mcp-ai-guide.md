@@ -182,6 +182,7 @@ HTTP MCP Client 先 initialize，再送不含 id 的 notifications/initialized�
 | 開站進度與健檢 | launch_progress、readiness、settings：找出產品、付款、物流、內容、郵件等缺項 | 完成設定不代表第三方已驗收；新手才循序開店，不打斷既有任務 |
 | 網站基本資料、Logo、聯絡資訊 | settings、contact_settings：站名、狀態、網站類型、國別、商品載入方式、退貨天數、分類顯示、Logo、社群及地址電話 | 改站名不會改網址；Logo 與素材庫不同；聯絡欄位不自動變成任意 Theme 按鈕 |
 | 商品分類與一般導覽 | categories、nav_items：多層分類、圖示、分類圖、選單與連結 | 兩棵樹獨立；商品放葉節點；有商品的分類不可新增子分類；不自動建立另一棵樹 |
+| 允許跨境訂單 | `slimweb_settings_get`／`slimweb_settings_update` 的 `allow_cross_border_orders` 預設 false，關閉時採 `default_country_code`。 | 單機版須支援 `cross_border_orders_v1`。 |
 | 前台庫存數量與基本設定 | SaaS `slimweb_settings_get`／`slimweb_settings_update` 的 `hide_stock_quantity` 與 `external_product_link_target` | 開啟隱藏後商品詳情頁只顯示庫存狀態，規格切換同樣適用。實際庫存與結帳驗證照常運作。 |
 | SlimWeb 系統介紹 | SaaS 與支援此欄位的單機版可用 `slimweb_settings_get` 讀取、以 `slimweb_settings_update.show_slimweb_info` 控制頁尾連結 | 預設 `true`，任何版型都會顯示，版權留白時亦同。`false` 隱藏頁尾連結，仍可直接開啟商店的 `/about-slimweb`。修改其他設定時省略此欄位。 |
 | 正式服務條款 | SaaS `slimweb_terms_settings_get`／`slimweb_terms_settings_update` | 修改後適用前台服務條款頁。傳 `terms_html: null` 恢復預設內容。 |

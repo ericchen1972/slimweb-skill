@@ -148,6 +148,8 @@ Avoid asking detailed SEO, AEO, or GEO configuration questions unless the user s
 
 ## Site Settings
 
+Use `slimweb_settings_get` and `slimweb_settings_update` with boolean `allow_cross_border_orders` (default false). When off, shipping quotes and orders use `default_country_code`. When on, buyers can choose where supported. Only send this setting when advertised.
+
 For storefront stock display, read `slimweb_settings_get` and set `hide_stock_quantity` through `slimweb_settings_update`. Availability stays visible and checkout still validates inventory. Use `external_product_link_target` to select the product page or AI customer service as the external share destination.
 
 For the built-in SlimWeb introduction, read `slimweb_settings_get` and use `slimweb_settings_update.show_slimweb_info` when the selected SaaS or Standalone deployment advertises the field. The default is `true`, which displays the link in the storefront footer on any theme, even when the copyright is empty. Set `false` to hide the footer link. The site's `/about-slimweb` page remains accessible under its storefront URL. Omit the field when changing other settings.
