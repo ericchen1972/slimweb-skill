@@ -58,7 +58,11 @@ def generate(output, name, url, refresh=False):
             # The hosted dashboard does not manage standalone subscriptions.
             bootstrap = re.sub(r'^SlimWeb SaaS：.*$', 'Follow live MCP guidance.', bootstrap, flags=re.M)
         (skill / 'SKILL.md').write_text(bootstrap)
-        metadata = {'name': name, 'version': '1.1.23' if saas else '1.1.20', 'description': 'SlimWeb MCP and complete ecommerce workflow skill', 'author': {'name': 'SlimWeb'}, 'homepage': 'https://slimweb.tw', 'repository': 'https://github.com/ericchen1972/slimweb-skill'}
+        if saas:
+            api = 'slimweb-commerce-api'
+            shutil.copytree(ROOT / 'skills' / api, staging / 'skills' / api,
+                            ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '.DS_Store', '.git'))
+        metadata = {'name': name, 'version': '1.1.24' if saas else '1.1.20', 'description': 'SlimWeb merchant MCP and independent public Commerce API skills' if saas else 'SlimWeb MCP and complete ecommerce workflow skill', 'author': {'name': 'SlimWeb'}, 'homepage': 'https://slimweb.tw', 'repository': 'https://github.com/ericchen1972/slimweb-skill'}
         shutil.copytree(ROOT / 'assets', staging / 'assets')
         interface = {'displayName': 'SlimWeb', 'shortDescription': 'AI website management', 'logo': './assets/slimweb-logo.png', 'composerIcon': './assets/slimweb-logo.png'}
         dump(staging / 'plugin.json', {'$schema': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json', **metadata, 'extensions': {'com.openai': {'interface': interface}}})

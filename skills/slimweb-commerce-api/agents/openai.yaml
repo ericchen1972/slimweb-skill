@@ -1,0 +1,4 @@
+interface:
+  display_name: "SlimWeb Commerce API"
+  short_description: "Connect to a SlimWeb SaaS store using its public URL"
+  default_prompt: "Use $slimweb-commerce-api to discover the public catalog and implement checkout for my SlimWeb store URL."

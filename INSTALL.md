@@ -1,5 +1,7 @@
 # SlimWeb Plugin 安裝入口
 
+外部開發者只需 [slimweb-commerce-api](https://github.com/ericchen1972/slimweb-commerce-api) 與公開商店網址，直接讀取該庫根目錄 SKILL.md 即可，略過下方商家 MCP 安裝。SaaS Plugin 1.1.24 起也內含相同 API Skill 及參考文件。
+
 ## SaaS 先檢查現有連線
 
 先核對來源及目前可用工具。已有 SlimWeb MCP 就讀 slimweb_guides_get 的 index、overview 與相關主題，再以 slimweb_auth_status 及 slimweb_sites_list 驗證。成功就直接接手原任務，零站也算成功。先比對 diagnostics.expected_tools，若對話缺少伺服器提供的工具，更新清單後再換對話，別重裝或重新授權。新站內容以指定語言或對話語言為準，中文預設繁體，不依指南語言。跳過以下安裝與登入步驟。只有授權缺少或過期才在原連線授權。未載入先比對完整網址及其他別名，啟用或重新整理工具。沒有權限檢查時先請本人核對，不要覆寫、移除或重複新增。僅確認缺少連線才依下方安裝。SaaS 的完整網址也可從 https://slimweb.tw/ai/setup.md 取得。單機版只用自己工作區的完整網址。
@@ -27,7 +29,7 @@ SaaS 請先核對 MCP 連線與身分，成功就直接接手，只有缺少連�
 ## AI 安裝流程
 
 1. 確認宿主（Codex／ChatGPT desktop／ChatGPT web／Claude Code／其他）及目前版本的支援方式。讀取既有設定，依完整 URL 比對連線；同一伺服器名稱可能對應不同網站，不可只憑名稱覆蓋。檢查既有 `slimweb-mcp` Skill 路徑與來源，保留使用者修改；已有 Plugin 就不要再安裝同一份裸 MCP 和 Skill。
-2. 選擇 `mcp.json` 中 URL 與目標完整 URL 完全一致的 Plugin，並從其 marketplace entry 取得安裝名稱。沒有相符套件時使用下方產生器。Plugin 1.1.0 起只包含精簡的 `skills/slimweb-mcp/SKILL.md` 啟動指南；完整操作文件由已連線 MCP 的 `slimweb_guides_get` 提供，不在 Plugin 另附 `references/`。
+2. 選擇 `mcp.json` 中 URL 與目標完整 URL 完全一致的 Plugin，並從其 marketplace entry 取得安裝名稱。沒有相符套件時使用下方產生器。商家管理 Skill 自 Plugin 1.1.0 起只包含精簡的 `skills/slimweb-mcp/SKILL.md` 啟動指南；完整操作文件由已連線 MCP 的 `slimweb_guides_get` 提供，不在管理 Skill 另附 `references/`。
 3. 使用宿主實際支援的匯入方式。可安裝本機 Plugin 的 Codex／ChatGPT desktop 使用 `.agents/plugins/marketplace.json`；其中 `source.path` 相對於 marketplace 根目錄。本庫是 repo marketplace，可在可信任的本機 checkout 中使用；其他專案或個人 marketplace 必須調整到實際 Plugin 位置，合併而非覆蓋既有清單。需要時重啟宿主、啟用所選 Plugin。啟用方式依宿主文件與版本確認。
 4. Claude Code 可先使用 `/plugin marketplace add ericchen1972/slimweb-skill`，再從清單選擇已核對完整 URL 的 Plugin。自訂套件可用 `claude --plugin-dir /absolute/path/to/generated-plugin` 進行本機載入；持久安裝使用宿主支援的 marketplace 流程。只安裝符合目標的一個。
 5. ChatGPT web 的能力取決於帳號、工作區及管理員設定。若具有 Plugin GitHub 匯入或管理員流程，使用該流程並選取正確子目錄；若不支援此 repo 的本機 marketplace，改用可用的遠端 MCP／App 設定與 Skill／知識檔案方式，不要把貼上一個網址說成已完成安裝。安裝本機 Skill、上傳 Knowledge 本身不會建立 MCP 連線。

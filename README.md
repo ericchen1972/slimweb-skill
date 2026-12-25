@@ -1,5 +1,7 @@
 # SlimWeb AI Skill and Knowledge Pack
 
+**Public storefront integration** · [slimweb-commerce-api](https://github.com/ericchen1972/slimweb-commerce-api) is included in the SaaS plugin starting with 1.1.24. External developers can use that repository and a public store URL alone. No merchant MCP connection or credentials are needed. The canonical source here is [skills/slimweb-commerce-api](skills/slimweb-commerce-api). Publish only that subtree to the independent repository.
+
 This repository maintains a thin client bootstrap and server-delivered operating guides for SlimWeb MCP.
 
 **SlimWeb SaaS** — Check the current tools and client configuration first. Reuse a verified connection even under another alias. Read the live guides, then check `slimweb_auth_status` and `slimweb_sites_list`. Resume directly on success, including an empty list. Renew expired OAuth in place. Enable or reload missing tools before considering installation. If you cannot inspect client settings, ask the user to verify them. Install only when confirmed absent.
@@ -33,7 +35,7 @@ MCP tool descriptions explain individual tools. This pack explains task composit
 
 ## Thin Plugin and Current Guidance
 
-Upgrade older full-Skill packages once to **1.1.0**. New Plugins contain only `skills/slimweb-mcp/SKILL.md`, not bundled reference documents. At each new task, the bootstrap calls `slimweb_guides_get` for `index`, then reads `overview` and relevant topics from the deployed service. Routine guide updates take effect after an MCP service deployment without reinstalling the Plugin. Bootstrap changes still require an ordinary package upgrade.
+Upgrade older full-Skill packages once to **1.1.0**. The merchant management skill contains only `skills/slimweb-mcp/SKILL.md`, not bundled reference documents. At each new merchant management task, the bootstrap calls `slimweb_guides_get` for `index`, then reads `overview` and relevant topics from the deployed service. Routine guide updates take effect after an MCP service deployment without reinstalling the Plugin. Bootstrap changes still require an ordinary package upgrade.
 
 This does not automatically update an AI client or Plugin binary. New tools may require a client catalog refresh, reconnection or restart. If a required guide cannot be read, the AI stops site mutations, explains the failure and retries after the connection is repaired; it does not fall back to stale local guidance. Current tool schemas, site authentication, permissions, site selection and user confirmation remain authoritative.
 
