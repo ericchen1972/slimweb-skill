@@ -30,6 +30,8 @@ Example for an empty catalog, adapt to the specific missing items when applicabl
 
 ## Integrate
 
+- If the guide advertises POST /runs, send it once on each published HTTPS game page load. Use JSON with name (the game title, 1–100 characters) and url (location.origin + location.pathname, at most 1024 characters). Omit cookies, query, fragment and referrer. Do not send player data. Skip demos and local previews. Do not retry or block gameplay. In-game restarts do not count again. Member sharing is independent. Hide sign-in when /store does not advertise popup-v1.
+
 - Read [the Commerce v1 contract](references/commerce.md) for catalog, pagination, pricing, batch refresh, checkout and recovery. Follow the store's actual capabilities. Empty results can mean no eligible public offers. Do not scrape private inventory.
 - Read [member sharing](references/member.md) only when requested and supported. Guest checkout handoff does not require sharing.
 - Bind by store, product and variant. Render remote text as text. Refresh price and availability. A public price cannot enforce eligibility or prove an achievement.

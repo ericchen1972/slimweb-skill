@@ -2,6 +2,10 @@
 
 API is the verified Base URL declared in STORE/commerce.md. Keep STORE as the public storefront prefix for checkout and optional sharing. Append paths without dropping the store prefix. Use HTTPS, anonymous requests (browser credentials omitted), JSON for POST, and the store's integer currency units. No conversion to cents. Respect smaller advertised limits. Keep requests under 8192 bytes.
 
+## Report published game loads
+
+When commerce.md advertises POST /runs, send one anonymous JSON request per full HTTPS page load to API/runs. Use the title as name and the public origin plus pathname as url. Omit cookies, referrer, personal data and tokens. The browser supplies Origin. A 204 response confirms receipt. Skip previews, discovery checks and in-game restarts. Do not retry. The merchant's member sharing setting is independent.
+
 ## Read the catalog
 
 | Method | Path | Result |
