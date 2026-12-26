@@ -19,14 +19,14 @@ Work in the user's language and existing stack. Keep the application design up t
 
 1. Before reporting an empty catalog, verify the store and filters and follow next_cursor until null, including empty pages. For a specific product ID, check the product directly and inspect its offers for the requested variant. Report request errors or broken pagination as incomplete checks. Treat sold_out as a stock issue.
 2. If no public offers are found, proactively guide the merchant through the steps below. If only some products or variants are missing, identify those by the supplied names or IDs, keep the available matches and give the same guidance for the missing ones only. Public results cannot prove that a price is unset or a product does not exist.
-3. In the user's language, explain that only published products or variants with a valid pass price appear. Give the actual setup steps even if the user did not ask why. Ask the merchant to edit the product in SlimWeb admin, set Pass price (blank to disable) for the item or each intended variant, verify publication and save. It must be a positive integer below the regular price and at most the active sale price. Warn that anyone can buy at this public price without completing a game. Never set a price or request credentials.
+3. In the user's language, explain that only published products or variants with a valid pass price appear. Give the actual setup steps even if the user did not ask why. Ask the merchant to edit the product in SlimWeb admin, set Pass price (blank to disable) for the item or each intended variant, verify publication and save. It must be a positive integer at most the active sale price, or at most the regular price if no sale is active. Equality is allowed. Leave optional prices blank instead of entering zero. Warn that anyone can buy at this public price without completing a game. Never set a price or request credentials. Older stores may still require a pass price strictly below the regular price. If a store rejects equality, report the version difference and suggest checking for a store update. Do not invent a discount.
 4. Invite the user to reply when saved. On confirmation, fetch fresh data from the same store, verify the requested products, variants, prices and stock, then resume the original task with verified offers. If still missing, report what remains unresolved and check store, publication and current price constraints with the merchant. Never invent or substitute offers.
 
 Example for an empty catalog, adapt to the specific missing items when applicable:
 
 > 目前查不到可供遊戲使用的商品。請到 SlimWeb 後台的商品管理，開啟要使用的商品，確認已上架，並填寫「通關價（留空關閉）」。有多個規格時，請逐一設定要參加活動的規格。
 >
-> 通關價須為正整數，低於原價，且不能高於目前有效的特價。這是公開售價，任何人都能直接以此價格購買，無須通關。確認後請儲存，完成後告訴我，我會重新查詢商品並繼續串接。
+> 通關價須為正整數。特價生效時，通關價可等於或低於特價。沒有有效特價時，通關價可等於或低於原價。特價和通關價不使用時請留空，不能填 0。這是公開售價，任何人都能直接以此價格購買，無須通關。確認後請儲存，完成後告訴我，我會重新查詢商品並繼續串接。
 
 ## Integrate
 

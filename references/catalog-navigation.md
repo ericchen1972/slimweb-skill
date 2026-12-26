@@ -4,6 +4,12 @@ Use this when the user asks for product publishing, product edits, product image
 
 For quantity discounts, add-on products, threshold gifts or business-language requests, consult [Capability Map](capability-map.md) and [Marketing Campaigns](marketing-campaigns.md). Before product updates, read the full product and preserve existing variants, quantity_discounts and videos using accepted write shapes (videos are URL strings); send the full intended collection when replacing it. Omitted collections are retained by current backends. Preserve variant IDs and SKUs when editing a single product. Quantity discounts currently require variant_mode=different_price and apply per cart line, not pooled across variants.
 
+## Product and variant pricing
+
+For single edits and batch updates, send only changed price fields. Preserve variant IDs. Use positive integers for base_price (variant price), sale_price and headless_price (通關價). Never send zero. Omit an optional price to inherit it or send null to clear it. Sale price must be strictly below regular price. A pass price may equal the active sale price, or the regular price without an active sale. It is public to anyone. Only enable it on explicit request.
+
+On a regular price reduction an inherited sale at or above the new regular price clears, as does a pass price strictly above the new regular price. An active sale lowers a higher inherited pass price to the sale price. Never raise a lower pass price or create one automatically. Invalid explicit prices fail. Report price_adjustments with the affected product, variant and before/after values. Review batch dry_run results before committing.
+
 ## Available Tool Families
 
 - Products: `slimweb_products_list`, `slimweb_products_get`, `slimweb_products_upsert`, `slimweb_products_delete`.

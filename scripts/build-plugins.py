@@ -61,7 +61,7 @@ def generate(output, name, url, refresh=False):
         api = 'slimweb-commerce-api'
         shutil.copytree(ROOT / 'skills' / api, staging / 'skills' / api,
                         ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '.DS_Store', '.git'))
-        metadata = {'name': name, 'version': '1.1.26' if saas else '1.1.22', 'description': 'SlimWeb merchant MCP and independent public Commerce API skills', 'author': {'name': 'SlimWeb'}, 'homepage': 'https://slimweb.tw', 'repository': 'https://github.com/ericchen1972/slimweb-skill'}
+        metadata = {'name': name, 'version': '1.1.27' if saas else '1.1.23', 'description': 'SlimWeb merchant MCP and independent public Commerce API skills', 'author': {'name': 'SlimWeb'}, 'homepage': 'https://slimweb.tw', 'repository': 'https://github.com/ericchen1972/slimweb-skill'}
         shutil.copytree(ROOT / 'assets', staging / 'assets')
         interface = {'displayName': 'SlimWeb', 'shortDescription': 'AI website management', 'logo': './assets/slimweb-logo.png', 'composerIcon': './assets/slimweb-logo.png'}
         dump(staging / 'plugin.json', {'$schema': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json', **metadata, 'extensions': {'com.openai': {'interface': interface}}})

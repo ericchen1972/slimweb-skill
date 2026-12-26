@@ -15,7 +15,7 @@ List query accepts limit (default 20, max 50), optional positive category_id and
 
 Products have product_id, name, description, currency, images (url, alt), revision and offers. Each offer has variant_id (null for unvaried items), name, original_price, headless_price and stock_status. Only available is purchasable. Keep sold_out visible if useful. Never infer stock counts or substitute another SKU. Use only returned, safe HTTPS images. IDs below are illustrative.
 
-Only eligible published offers with a valid headless_price appear. Merchant sets it per item or variant, positive integer below original price and no higher than an active sale price. Missing offers require merchant configuration or availability checks. These offers are public, with no access test.
+Only eligible published offers with a valid headless_price appear. Merchant sets it per item or variant, a positive integer no higher than the active sale price or, without an active sale, the original price. Equality is valid. A reduction of the regular price clears inherited pass prices above it. A new or renewed sale lowers a higher inherited pass price to the sale amount. Clearing or expiring a sale never raises a pass price. Refresh the catalog after edits. Missing offers require merchant configuration or availability checks. These offers are public, with no access test.
 
 ## Hand off a purchase
 
