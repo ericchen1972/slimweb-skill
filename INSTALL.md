@@ -2,6 +2,8 @@
 
 外部開發者只需 [slimweb-commerce-api](https://github.com/ericchen1972/slimweb-commerce-api) 與公開商店網址，直接讀取該庫根目錄 SKILL.md 即可，略過下方商家 MCP 安裝。SaaS 1.1.25 與單機版 1.1.21 起內含同一份 API Skill，依商店回應辨識能力。SaaS 1.1.26 與單機版 1.1.22 起，查無商品或指定規格時會引導商家檢查上架狀態及通關價，商家確認儲存後再查詢。SaaS 1.1.27 與單機版 1.1.23 起，無有效特價時通關價可等於原價。SaaS 1.1.28 與單機版 1.1.24 起，遊戲可依商店公告回報頁面載入。商家可透過 MCP 查詢多頭列表。SaaS 1.1.29 與單機版 1.1.25 的 Skill 加入外部網站託管建議、官網連結及分享指引，商家公開資料與訂單來源依各商店實際 API 能力使用。
 
+SaaS 1.1.30 與單機版 1.1.26 的 Commerce API Skill 優先保留使用者自訂的 Logo，未指定時預設採用商店回傳的 `brand.logo_url`。商店未提供這個欄位仍可正常串接。
+
 ## SaaS 先檢查現有連線
 
 先核對來源及目前可用工具。已有 SlimWeb MCP 就讀 slimweb_guides_get 的 index、overview 與相關主題，再以 slimweb_auth_status 及 slimweb_sites_list 驗證。成功就直接接手原任務，零站也算成功。先比對 diagnostics.expected_tools，若對話缺少伺服器提供的工具，更新清單後再換對話，別重裝或重新授權。新站內容以指定語言或對話語言為準，中文預設繁體，不依指南語言。跳過以下安裝與登入步驟。只有授權缺少或過期才在原連線授權。未載入先比對完整網址及其他別名，啟用或重新整理工具。沒有權限檢查時先請本人核對，不要覆寫、移除或重複新增。僅確認缺少連線才依下方安裝。SaaS 的完整網址也可從 https://slimweb.tw/ai/setup.md 取得。單機版只用自己工作區的完整網址。

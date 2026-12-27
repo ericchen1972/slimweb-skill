@@ -30,7 +30,8 @@ class DiscoveryTests(unittest.TestCase):
     def test_optional_external_head_capabilities(self):
         endpoint = self.base + '/api/commerce/v1/store'
         self.responses[endpoint] = json.dumps({'name': 'Tea', 'currency': 'TWD',
-                                              'brand': {'website': self.origin, 'seo': {'title': 'Tea'}}})
+                                              'brand': {'website': self.origin, 'logo_url': self.origin + '/media/tea.webp',
+                                                        'seo': {'title': 'Tea'}}})
         legacy = d.discover(self.base, self.read)
         self.assertFalse(legacy['supports_runs'])
         self.assertFalse(legacy['supports_head_url'])
@@ -39,6 +40,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue(current['supports_runs'])
         self.assertTrue(current['supports_head_url'])
         self.assertEqual(current['store']['brand']['website'], self.origin)
+        self.assertEqual(current['store']['brand']['logo_url'], self.origin + '/media/tea.webp')
         self.assertEqual(current['api'], self.base + '/api/commerce/v1')
 
     def test_homepage_and_deep_link(self):
