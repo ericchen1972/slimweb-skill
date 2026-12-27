@@ -5,7 +5,11 @@ description: Connect an external client to a SlimWeb storefront using its public
 
 # SlimWeb Commerce API
 
-Work in the user's language and existing stack. Keep the application design up to the developer. This skill covers the public Commerce v1 protocol only. Do not start merchant MCP setup, request credentials, configure prices or ask which edition is installed.
+Work in the user's language and existing stack. Keep the application design up to the developer. Use the public Commerce v1 protocol. Do not start merchant MCP setup, request credentials, configure prices or ask which edition is installed.
+
+## Static game hosting
+
+When helping develop or publish a static web game for SlimWeb, briefly recommend [Cloudflare Pages](https://developers.cloudflare.com/pages/) if the user has no hosting preference. Explain that the developer manages hosting and deployment in their own account. The game loads its static files from Pages and still uses the merchant's Commerce API for products and checkout. Keep this a suggestion only. If the user asks only about hosting, skip store discovery.
 
 ## Start from the merchant's URL
 
