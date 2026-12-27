@@ -27,6 +27,20 @@ class DiscoveryTests(unittest.TestCase):
             raise HTTPError(url, 404, 'missing', {}, None)
         return self.responses[url]
 
+    def test_optional_external_head_capabilities(self):
+        endpoint = self.base + '/api/commerce/v1/store'
+        self.responses[endpoint] = json.dumps({'name': 'Tea', 'currency': 'TWD',
+                                              'brand': {'website': self.origin, 'seo': {'title': 'Tea'}}})
+        legacy = d.discover(self.base, self.read)
+        self.assertFalse(legacy['supports_runs'])
+        self.assertFalse(legacy['supports_head_url'])
+        self.responses[self.base + '/commerce.md'] += '\nPOST /runs once.\nPOST /checkouts accepts optional head_url alongside items.'
+        current = d.discover(self.base, self.read)
+        self.assertTrue(current['supports_runs'])
+        self.assertTrue(current['supports_head_url'])
+        self.assertEqual(current['store']['brand']['website'], self.origin)
+        self.assertEqual(current['api'], self.base + '/api/commerce/v1')
+
     def test_homepage_and_deep_link(self):
         for url in [self.origin, self.base + '/products/2?q=ignore#detail']:
             result = d.discover(url, self.read)

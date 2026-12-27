@@ -95,7 +95,10 @@ def discover(url, read=get):
     if not isinstance(page, dict) or not isinstance(page.get('items'), list):
         raise ValueError('Unexpected catalog response.')
     mode = 'popup-v1' if info.get('member_sharing') == 'popup-v1' else 'guest'
-    return {'store_url':base, 'api':api, 'store':info, 'member_mode':mode, 'first_page':page}
+    runs = any(re.search(r'\bPOST /runs\b', line) for line in lines)
+    attribution = runs and any('POST /checkouts accepts optional head_url' in line for line in lines)
+    return {'store_url':base, 'api':api, 'store':info, 'member_mode':mode, 'first_page':page,
+            'supports_runs':runs, 'supports_head_url':attribution}
 
 if __name__ == '__main__':
     if len(sys.argv) != 2:
