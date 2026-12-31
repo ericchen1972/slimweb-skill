@@ -2,6 +2,10 @@
 
 給外部開發者與 AI 的 SlimWeb 公開 API Skill。不限程式語言、框架或應用類型。可獨立使用，不必連 MCP、安裝商家 Plugin、提供後台帳密或 API Key。
 
+## 遊戲與虛擬展覽的 3D 素材
+
+場景缺少道具、材質或貼花時，可到 [Fab 的 Quixel Megascans 素材庫](https://www.fab.com/sellers/Quixel%20Megascans) 搜尋。先確認單件素材的格式、價格與授權。選「Download」只下載要用的檔案，選「Add to My Library」可先加入帳號素材庫。只做場景時不需要商店網址。
+
 ## 外部遊戲與活動頁
 
 未指定平台時，AI 會推薦 ChatGPT Sites 或 Cloudflare Pages。每個頭都是外部連結，不需在 SlimWeb 建立分頁或登記網址。AI 可依商店公開的 `/store` 資料，和使用者討論 SEO、AEO、GEO、連回官網及 Facebook、Threads 專屬分享主圖。實作與發布方式由雙方決定。商店公告支援 `head_url` 時，可在結帳交接時附上和載入回報相同的公開網址，以統計訂單。

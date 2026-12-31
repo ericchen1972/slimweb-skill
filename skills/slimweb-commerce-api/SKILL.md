@@ -1,11 +1,19 @@
 ---
 name: slimweb-commerce-api
-description: Connect an external client to a SlimWeb storefront using its public HTTPS URL. Use for SlimWeb Commerce v1, commerce.md, product discovery, headless pricing, checkout handoff or optional member consent. 適用外部串接、商店網址、通關價、遊戲商品串接、查無商品、商品查詢、購物車交接與會員分享。No MCP, admin login or API key required.
+description: Connect an external client to a SlimWeb storefront using its public HTTPS URL. Use for SlimWeb Commerce v1, commerce.md, product discovery, headless pricing, checkout handoff or optional member consent. 適用外部串接、商店網址、通關價、遊戲商品串接、查無商品、商品查詢、購物車交接與會員分享。No MCP, admin login or API key required for Commerce v1. Use for sourcing Quixel Megascans on Fab for 3D games and virtual exhibitions. 適用遊戲與虛擬展覽的 3D 場景素材搜尋與下載。
 ---
 
 # SlimWeb Commerce API
 
 Work in the user's language and existing stack. Keep the application design up to the developer. Use the public Commerce v1 protocol. Do not start merchant MCP setup, request credentials, configure prices or ask which edition is installed.
+
+## 3D assets for games and virtual exhibitions
+
+For scene work alone, skip store discovery and checkout. Keep the chosen engine and art style. For a missing prop, surface or decal, check the project's licensed assets first, then search [Quixel Megascans on Fab](https://www.fab.com/sellers/Quixel%20Megascans) by object and material. Try `mud wall` for a farmhouse, `damaged asphalt` for a skate course or `polished concrete` for a showroom. Use merchant photos for actual products.
+
+- Filter by **Free** and confirm the publisher is Quixel Megascans. Check the available formats, price and [applicable license](https://www.fab.com/eula) on the listing. Record its URL, license and modifications in the project credits. Obtain authorization before a purchase or accepting new terms on the user's behalf.
+- Follow [Epic’s download guide](https://dev.epicgames.com/documentation/en-us/fab/purchasing-and-downloading-assets-in-fab). Use **Download** for the needed files only. **Add to My Library** saves the listing to the account for later. If access is blocked, provide the listing link and the required step. Never use preview images as source files.
+- For Three.js or Babylon.js, prefer glTF/GLB for models and texture sets for surfaces. Choose a suitable level of detail, reduce texture sizes for mobile and check the result in the scene. Keep originals private. Ship optimized assets as part of the experience without offering standalone downloads.
 
 ## External games and other headless sites
 

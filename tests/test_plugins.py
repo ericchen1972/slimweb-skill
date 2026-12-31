@@ -67,7 +67,11 @@ class PluginTests(unittest.TestCase):
             for term in ['no hosting preference', 'ChatGPT Sites', 'Cloudflare Pages', 'external link',
                          'SEO, AEO and GEO', 'brand.website', 'brand.logo_url', 'Facebook and Threads', 'head_url']:
                 self.assertIn(term, api_guide)
-            version = '1.1.30' if target == 'saas' else '1.1.26'
+            for url in ('https://www.fab.com/sellers/Quixel%20Megascans',
+                        'https://dev.epicgames.com/documentation/en-us/fab/purchasing-and-downloading-assets-in-fab',
+                        'https://www.fab.com/eula'):
+                self.assertIn('](' + url + ')', api_guide)
+            version = '1.1.31' if target == 'saas' else '1.1.27'
             self.assertEqual(json.loads((out / 'plugin.json').read_text())['version'], version)
             for path in ['SKILL.md', 'agents/openai.yaml', 'references/commerce.md',
                          'references/member.md', 'scripts/discover.py', 'README.md']:
@@ -92,7 +96,7 @@ class PluginTests(unittest.TestCase):
         for server in config['mcpServers'].values():
             self.assertEqual(set(server) - {'type', 'url', 'headers'}, set())
             self.assertEqual(server['type'], 'streamable-http')
-        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.30')
+        self.assertEqual(json.loads((self.out / 'plugin.json').read_text())['version'], '1.1.31')
 
     def test_brand_icons_are_packaged_and_resolve(self):
         self.module.generate(self.out, 'slimweb-test', self.module.TARGETS['saas'])

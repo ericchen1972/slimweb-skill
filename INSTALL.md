@@ -4,6 +4,8 @@
 
 SaaS 1.1.30 與單機版 1.1.26 的 Commerce API Skill 優先保留使用者自訂的 Logo，未指定時預設採用商店回傳的 `brand.logo_url`。商店未提供這個欄位仍可正常串接。
 
+SaaS 1.1.31 與單機版 1.1.27 的 Commerce API Skill 加入遊戲與虛擬展覽的 [Quixel Megascans 素材入口](https://www.fab.com/sellers/Quixel%20Megascans)，可依場景需求挑選並下載單件素材。
+
 ## SaaS 先檢查現有連線
 
 先核對來源及目前可用工具。已有 SlimWeb MCP 就讀 slimweb_guides_get 的 index、overview 與相關主題，再以 slimweb_auth_status 及 slimweb_sites_list 驗證。成功就直接接手原任務，零站也算成功。先比對 diagnostics.expected_tools，若對話缺少伺服器提供的工具，更新清單後再換對話，別重裝或重新授權。新站內容以指定語言或對話語言為準，中文預設繁體，不依指南語言。跳過以下安裝與登入步驟。只有授權缺少或過期才在原連線授權。未載入先比對完整網址及其他別名，啟用或重新整理工具。沒有權限檢查時先請本人核對，不要覆寫、移除或重複新增。僅確認缺少連線才依下方安裝。SaaS 的完整網址也可從 https://slimweb.tw/ai/setup.md 取得。單機版只用自己工作區的完整網址。
